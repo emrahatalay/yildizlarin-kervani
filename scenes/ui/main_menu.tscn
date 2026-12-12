@@ -1,23 +1,38 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene format=3 uid="uid://dbtpxvgd5x7ld"]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://ds7hapalyb6bk" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://b31gnxoeycpog" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="3_glow"]
 [ext_resource type="Material" path="res://assets/fx/additive.tres" id="4_add"]
 [ext_resource type="Texture2D" path="res://assets/fx/soft_dot.tres" id="5_dot"]
 [ext_resource type="Texture2D" path="res://assets/fx/streak.tres" id="6_streak"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_logo.png" id="7_logo"]
-[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="8_juicy"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_icons/ui_icons_0.png" id="9_gear"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_icons/ui_icons_1.png" id="10_back"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_icons/ui_icons_3.png" id="11_play"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/star_small.png" id="12_star"]
+[ext_resource type="Texture2D" uid="uid://r2raga6dso1v" path="res://assets/sprites/ui/ui_logo.png" id="7_logo"]
+[ext_resource type="Script" uid="uid://cr2ttslr7egkr" path="res://scripts/ui/juicy_button.gd" id="8_juicy"]
+[ext_resource type="Texture2D" uid="uid://duoremvglltwj" path="res://assets/sprites/ui/ui_icons/ui_icons_0.png" id="9_gear"]
+[ext_resource type="Texture2D" uid="uid://265xopniq8vl" path="res://assets/sprites/ui/ui_icons/ui_icons_1.png" id="10_back"]
+[ext_resource type="Texture2D" uid="uid://cyg03jarcc1dg" path="res://assets/sprites/ui/ui_icons/ui_icons_3.png" id="11_play"]
+[ext_resource type="Texture2D" uid="uid://dy4qqfxoa7apq" path="res://assets/sprites/ui/star_small.png" id="12_star"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/city_card.tscn" id="13_card"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_sam.png" id="14_sam"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_bagdat.png" id="15_bagdat"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_buhara.png" id="16_buhara"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_semerkant.png" id="17_semerkant"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_mekke.png" id="18_mekke"]
+[ext_resource type="Texture2D" uid="uid://6kdospm7rruj" path="res://assets/sprites/ui/card_bagdat.png" id="15_bagdat"]
+[ext_resource type="Texture2D" uid="uid://bitc6di0sqq0q" path="res://assets/sprites/ui/card_buhara.png" id="16_buhara"]
+[ext_resource type="Texture2D" uid="uid://c2bo6yopc0q6o" path="res://assets/sprites/ui/card_semerkant.png" id="17_semerkant"]
+[ext_resource type="Texture2D" uid="uid://d4gxmnprn66a1" path="res://assets/sprites/ui/card_mekke.png" id="18_mekke"]
+
+[sub_resource type="Gradient" id="Gradient_twinkle"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.95, 0.8, 1, 1, 0.95, 0.8, 0)
+
+[sub_resource type="Gradient" id="Gradient_sand"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.95, 0.85, 0.65, 0, 0.95, 0.85, 0.65, 0.3, 0.95, 0.85, 0.65, 0)
+
+[sub_resource type="Gradient" id="Gradient_left"]
+colors = PackedColorArray(0.05, 0.06, 0.14, 0.75, 0.05, 0.06, 0.14, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_left"]
+gradient = SubResource("Gradient_left")
+width = 256
+height = 16
 
 [sub_resource type="Gradient" id="Gradient_vignette"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -30,22 +45,6 @@ height = 144
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 1)
-
-[sub_resource type="Gradient" id="Gradient_left"]
-colors = PackedColorArray(0.05, 0.06, 0.14, 0.75, 0.05, 0.06, 0.14, 0)
-
-[sub_resource type="GradientTexture2D" id="Tex_left"]
-gradient = SubResource("Gradient_left")
-width = 256
-height = 16
-
-[sub_resource type="Gradient" id="Gradient_twinkle"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.95, 0.8, 1, 1, 0.95, 0.8, 0)
-
-[sub_resource type="Gradient" id="Gradient_sand"]
-offsets = PackedFloat32Array(0, 0.3, 1)
-colors = PackedColorArray(0.95, 0.85, 0.65, 0, 0.95, 0.85, 0.65, 0.3, 0.95, 0.85, 0.65, 0)
 
 [sub_resource type="StyleBoxFlat" id="Style_badge"]
 content_margin_left = 24.0
@@ -244,7 +243,7 @@ tracks/1/path = NodePath("TitleScreen/Logo:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 1.0),
+"times": PackedFloat32Array(0, 0.3, 1),
 "transitions": PackedFloat32Array(1, 0.3, 1),
 "update": 0,
 "values": [Vector2(80, -60), Vector2(80, -60), Vector2(80, 50)]
@@ -374,6 +373,13 @@ tracks/4/keys = {
 "values": [false, true]
 }
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"intro": SubResource("Animation_intro"),
+&"show_levels": SubResource("Animation_show_levels")
+}
+
 [sub_resource type="Animation" id="Animation_ambient"]
 resource_name = "ambient"
 length = 24.0
@@ -468,20 +474,13 @@ tracks/3/keys = {
 "values": [Color(1, 0.8, 0.35, 0.35), Color(1, 0.8, 0.35, 0.6), Color(1, 0.8, 0.35, 0.35)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
-_data = {
-&"RESET": SubResource("Animation_RESET"),
-&"intro": SubResource("Animation_intro"),
-&"show_levels": SubResource("Animation_show_levels")
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ambient"]
 _data = {
 &"ambient": SubResource("Animation_ambient"),
 &"lanterns": SubResource("Animation_lanterns")
 }
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=677893584]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -490,7 +489,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Backdrop" type="TextureRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=100377319]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -504,7 +503,7 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="MoonGlow" type="TextureRect" parent="Backdrop"]
+[node name="MoonGlow" type="TextureRect" parent="Backdrop" unique_id=1295688903]
 modulate = Color(0.8, 0.85, 1, 0.45)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -516,7 +515,7 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="CityGlow" type="TextureRect" parent="Backdrop"]
+[node name="CityGlow" type="TextureRect" parent="Backdrop" unique_id=1972582181]
 modulate = Color(1, 0.75, 0.35, 0.4)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -528,7 +527,7 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="Lantern1" type="TextureRect" parent="Backdrop"]
+[node name="Lantern1" type="TextureRect" parent="Backdrop" unique_id=878341263]
 modulate = Color(1, 0.8, 0.4, 0.75)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -541,7 +540,7 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="Lantern2" type="TextureRect" parent="Backdrop"]
+[node name="Lantern2" type="TextureRect" parent="Backdrop" unique_id=381498065]
 modulate = Color(1, 0.8, 0.4, 0.75)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -554,7 +553,7 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="Lantern3" type="TextureRect" parent="Backdrop"]
+[node name="Lantern3" type="TextureRect" parent="Backdrop" unique_id=1533405660]
 modulate = Color(1, 0.8, 0.4, 0.75)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -567,13 +566,13 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="Twinkles" type="CPUParticles2D" parent="."]
+[node name="Twinkles" type="CPUParticles2D" parent="." unique_id=1735709771]
 material = ExtResource("4_add")
 position = Vector2(960, 250)
 amount = 50
+texture = ExtResource("5_dot")
 lifetime = 3.0
 preprocess = 3.0
-texture = ExtResource("5_dot")
 emission_shape = 3
 emission_rect_extents = Vector2(960, 240)
 gravity = Vector2(0, 0)
@@ -581,12 +580,12 @@ scale_amount_min = 0.08
 scale_amount_max = 0.22
 color_ramp = SubResource("Gradient_twinkle")
 
-[node name="SandDrift" type="CPUParticles2D" parent="."]
+[node name="SandDrift" type="CPUParticles2D" parent="." unique_id=321050545]
 position = Vector2(2000, 860)
 amount = 22
+texture = ExtResource("6_streak")
 lifetime = 4.0
 preprocess = 4.0
-texture = ExtResource("6_streak")
 emission_shape = 3
 emission_rect_extents = Vector2(20, 200)
 direction = Vector2(-1, -0.04)
@@ -594,11 +593,10 @@ spread = 3.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 260.0
 initial_velocity_max = 520.0
-scale_amount_min = 1.0
 scale_amount_max = 2.5
 color_ramp = SubResource("Gradient_sand")
 
-[node name="LeftShade" type="TextureRect" parent="."]
+[node name="LeftShade" type="TextureRect" parent="." unique_id=139003106]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -608,7 +606,7 @@ mouse_filter = 2
 texture = SubResource("Tex_left")
 expand_mode = 1
 
-[node name="Vignette" type="TextureRect" parent="."]
+[node name="Vignette" type="TextureRect" parent="." unique_id=817931058]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -619,7 +617,7 @@ mouse_filter = 2
 texture = SubResource("Tex_vignette")
 expand_mode = 1
 
-[node name="TitleScreen" type="Control" parent="."]
+[node name="TitleScreen" type="Control" parent="." unique_id=372822193]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -628,7 +626,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Logo" type="TextureRect" parent="TitleScreen"]
+[node name="Logo" type="TextureRect" parent="TitleScreen" unique_id=70125173]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 50.0
@@ -639,7 +637,7 @@ texture = ExtResource("7_logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tagline" type="Label" parent="TitleScreen"]
+[node name="Tagline" type="Label" parent="TitleScreen" unique_id=2051607646]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 565.0
@@ -650,7 +648,7 @@ theme_override_font_sizes/font_size = 42
 text = "Yıldızlara bak, yolunu bul."
 horizontal_alignment = 1
 
-[node name="PlayGlow" type="TextureRect" parent="TitleScreen"]
+[node name="PlayGlow" type="TextureRect" parent="TitleScreen" unique_id=1086574576]
 modulate = Color(1, 0.8, 0.35, 0.45)
 material = ExtResource("4_add")
 layout_mode = 0
@@ -662,7 +660,7 @@ mouse_filter = 2
 texture = ExtResource("3_glow")
 expand_mode = 1
 
-[node name="PlayButton" type="Button" parent="TitleScreen"]
+[node name="PlayButton" type="Button" parent="TitleScreen" unique_id=775355436]
 layout_mode = 0
 offset_left = 205.0
 offset_top = 720.0
@@ -673,10 +671,9 @@ theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 64
 text = "Yola Çık"
 icon = ExtResource("11_play")
-expand_icon = false
 script = ExtResource("8_juicy")
 
-[node name="QuitButton" type="Button" parent="TitleScreen"]
+[node name="QuitButton" type="Button" parent="TitleScreen" unique_id=375280577]
 layout_mode = 0
 offset_left = 340.0
 offset_top = 910.0
@@ -687,7 +684,7 @@ theme_override_font_sizes/font_size = 42
 text = "Çıkış"
 script = ExtResource("8_juicy")
 
-[node name="LevelSelect" type="Control" parent="."]
+[node name="LevelSelect" type="Control" parent="." unique_id=245630634]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
@@ -698,7 +695,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Dim" type="ColorRect" parent="LevelSelect"]
+[node name="Dim" type="ColorRect" parent="LevelSelect" unique_id=348471862]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -708,7 +705,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.04, 0.05, 0.12, 0.45)
 
-[node name="Title" type="Label" parent="LevelSelect"]
+[node name="Title" type="Label" parent="LevelSelect" unique_id=450382544]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -720,7 +717,7 @@ text = "Yolculuk Haritası"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Scroll" type="ScrollContainer" parent="LevelSelect"]
+[node name="Scroll" type="ScrollContainer" parent="LevelSelect" unique_id=1226523909]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -734,7 +731,7 @@ follow_focus = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
-[node name="Margin" type="MarginContainer" parent="LevelSelect/Scroll"]
+[node name="Margin" type="MarginContainer" parent="LevelSelect/Scroll" unique_id=323686463]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 140
@@ -742,36 +739,35 @@ theme_override_constants/margin_top = 60
 theme_override_constants/margin_right = 140
 theme_override_constants/margin_bottom = 20
 
-[node name="Cards" type="HBoxContainer" parent="LevelSelect/Scroll/Margin"]
+[node name="Cards" type="HBoxContainer" parent="LevelSelect/Scroll/Margin" unique_id=140010599]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 60
 
-[node name="Card1" parent="LevelSelect/Scroll/Margin/Cards" instance=ExtResource("13_card")]
+[node name="Card1" parent="LevelSelect/Scroll/Margin/Cards" unique_id=1527904626 instance=ExtResource("13_card")]
 layout_mode = 2
-art = ExtResource("14_sam")
 
-[node name="Card2" parent="LevelSelect/Scroll/Margin/Cards" instance=ExtResource("13_card")]
+[node name="Card2" parent="LevelSelect/Scroll/Margin/Cards" unique_id=2087849169 instance=ExtResource("13_card")]
 layout_mode = 2
 level_index = 1
 art = ExtResource("15_bagdat")
 
-[node name="Card3" parent="LevelSelect/Scroll/Margin/Cards" instance=ExtResource("13_card")]
+[node name="Card3" parent="LevelSelect/Scroll/Margin/Cards" unique_id=967700183 instance=ExtResource("13_card")]
 layout_mode = 2
 level_index = 2
 art = ExtResource("16_buhara")
 
-[node name="Card4" parent="LevelSelect/Scroll/Margin/Cards" instance=ExtResource("13_card")]
+[node name="Card4" parent="LevelSelect/Scroll/Margin/Cards" unique_id=1102475066 instance=ExtResource("13_card")]
 layout_mode = 2
 level_index = 3
 art = ExtResource("17_semerkant")
 
-[node name="Card5" parent="LevelSelect/Scroll/Margin/Cards" instance=ExtResource("13_card")]
+[node name="Card5" parent="LevelSelect/Scroll/Margin/Cards" unique_id=483822891 instance=ExtResource("13_card")]
 layout_mode = 2
 level_index = 4
 art = ExtResource("18_mekke")
 
-[node name="Hint" type="Label" parent="LevelSelect"]
+[node name="Hint" type="Label" parent="LevelSelect" unique_id=35557458]
 modulate = Color(1, 1, 1, 0.75)
 layout_mode = 1
 anchors_preset = 12
@@ -786,7 +782,7 @@ theme_override_font_sizes/font_size = 34
 text = "Kaydırarak şehirleri gez, yola çıkmak için bir şehre dokun"
 horizontal_alignment = 1
 
-[node name="TopBar" type="HBoxContainer" parent="."]
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=1648886570]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -798,7 +794,7 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 24
 
-[node name="BackButton" type="Button" parent="TopBar"]
+[node name="BackButton" type="Button" parent="TopBar" unique_id=1092547659]
 visible = false
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
@@ -808,23 +804,23 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("8_juicy")
 
-[node name="Spacer" type="Control" parent="TopBar"]
+[node name="Spacer" type="Control" parent="TopBar" unique_id=1217308994]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="StarBadge" type="PanelContainer" parent="TopBar"]
+[node name="StarBadge" type="PanelContainer" parent="TopBar" unique_id=505074927]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_badge")
 
-[node name="HBox" type="HBoxContainer" parent="TopBar/StarBadge"]
+[node name="HBox" type="HBoxContainer" parent="TopBar/StarBadge" unique_id=1940184227]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Icon" type="TextureRect" parent="TopBar/StarBadge/HBox"]
+[node name="Icon" type="TextureRect" parent="TopBar/StarBadge/HBox" unique_id=812261421]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
@@ -832,14 +828,14 @@ texture = ExtResource("12_star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StarTotal" type="Label" parent="TopBar/StarBadge/HBox"]
+[node name="StarTotal" type="Label" parent="TopBar/StarBadge/HBox" unique_id=1392282300]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
 theme_override_font_sizes/font_size = 42
 text = "0/15"
 
-[node name="SettingsButton" type="Button" parent="TopBar"]
+[node name="SettingsButton" type="Button" parent="TopBar" unique_id=342567347]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 theme_type_variation = &"IconButton"
@@ -848,7 +844,7 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("8_juicy")
 
-[node name="QuitConfirm" type="Control" parent="."]
+[node name="QuitConfirm" type="Control" parent="." unique_id=1855944704]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -858,7 +854,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="QuitConfirm"]
+[node name="Dim" type="ColorRect" parent="QuitConfirm" unique_id=1610636522]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -867,7 +863,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.03, 0.08, 0.7)
 
-[node name="Center" type="CenterContainer" parent="QuitConfirm"]
+[node name="Center" type="CenterContainer" parent="QuitConfirm" unique_id=248830730]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -876,66 +872,60 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="QuitConfirm/Center"]
+[node name="Panel" type="PanelContainer" parent="QuitConfirm/Center" unique_id=1561167131]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(980, 0)
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="QuitConfirm/Center/Panel"]
+[node name="VBox" type="VBoxContainer" parent="QuitConfirm/Center/Panel" unique_id=1716847532]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="Title" type="Label" parent="QuitConfirm/Center/Panel/VBox"]
+[node name="Title" type="Label" parent="QuitConfirm/Center/Panel/VBox" unique_id=1780793339]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "Yolculuğu bırakıyor musun?"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="QuitConfirm/Center/Panel/VBox"]
+[node name="Message" type="Label" parent="QuitConfirm/Center/Panel/VBox" unique_id=725899787]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.961, 0.925, 0.843, 0.9)
 text = "Kervan, sen dönene kadar seni bekleyecek."
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="QuitConfirm/Center/Panel/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="QuitConfirm/Center/Panel/VBox" unique_id=1810493903]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="StayButton" type="Button" parent="QuitConfirm/Center/Panel/VBox/Buttons"]
+[node name="StayButton" type="Button" parent="QuitConfirm/Center/Panel/VBox/Buttons" unique_id=1626044395]
 custom_minimum_size = Vector2(340, 130)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "Kal"
 script = ExtResource("8_juicy")
 
-[node name="ConfirmQuitButton" type="Button" parent="QuitConfirm/Center/Panel/VBox/Buttons"]
+[node name="ConfirmQuitButton" type="Button" parent="QuitConfirm/Center/Panel/VBox/Buttons" unique_id=859639603]
 custom_minimum_size = Vector2(340, 130)
 layout_mode = 2
 text = "Çık"
 script = ExtResource("8_juicy")
 
-[node name="ScreenPlayer" type="AnimationPlayer" parent="."]
+[node name="ScreenPlayer" type="AnimationPlayer" parent="." unique_id=503329936]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_menu")
-}
+libraries/ = SubResource("AnimationLibrary_menu")
 
-[node name="AmbientPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ambient")
-}
+[node name="AmbientPlayer" type="AnimationPlayer" parent="." unique_id=2098102136]
+libraries/ = SubResource("AnimationLibrary_ambient")
 autoplay = &"ambient"
 
-[node name="LanternPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ambient")
-}
+[node name="LanternPlayer" type="AnimationPlayer" parent="." unique_id=2022627858]
+libraries/ = SubResource("AnimationLibrary_ambient")
 autoplay = &"lanterns"
 
 [connection signal="pressed" from="TitleScreen/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="TopBar/SettingsButton" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="QuitConfirm/Center/Panel/VBox/Buttons/StayButton" to="." method="_on_stay_pressed"]
 [connection signal="pressed" from="QuitConfirm/Center/Panel/VBox/Buttons/ConfirmQuitButton" to="." method="_on_confirm_quit_pressed"]

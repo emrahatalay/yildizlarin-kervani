@@ -1,13 +1,10 @@
-[gd_resource type="GradientTexture2D" load_steps=2 format=3]
+[gd_resource type="GradientTexture2D" format=3 uid="uid://r6q70hmo2k4i"]
 
-; Yumuşak beyaz nokta: partiküllerin ve parıltıların ortak dokusu.
 [sub_resource type="Gradient" id="Gradient_dot"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [resource]
 gradient = SubResource("Gradient_dot")
-width = 64
-height = 64
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)

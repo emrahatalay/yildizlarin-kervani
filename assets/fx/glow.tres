@@ -1,6 +1,5 @@
-[gd_resource type="GradientTexture2D" load_steps=2 format=3]
+[gd_resource type="GradientTexture2D" format=3 uid="uid://d037hko3j0e3e"]
 
-; Geniş ve yumuşak ışık halesi (ay, güneş, fener, toplanabilirler).
 [sub_resource type="Gradient" id="Gradient_glow"]
 offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
 colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.45, 1, 1, 1, 0.12, 1, 1, 1, 0)
