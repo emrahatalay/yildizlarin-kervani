@@ -217,8 +217,10 @@ text = "Puan: 0"
 horizontal_alignment = 2
 
 [node name="PauseButton" type="Button" parent="TopBar/VBox/Row"]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
+theme_type_variation = &"IconButton"
+theme_override_font_sizes/font_size = 44
 text = "II"
 
 [node name="JourneyBox" type="Control" parent="TopBar/VBox"]
@@ -302,26 +304,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center"]
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/Center"]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center/Panel"]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="Title" type="Label" parent="PauseOverlay/Center/VBox"]
+[node name="Title" type="Label" parent="PauseOverlay/Center/Panel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 72
+theme_type_variation = &"HeaderLabel"
 text = "Mola"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/VBox"]
-custom_minimum_size = Vector2(600, 130)
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(560, 130)
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 text = "Devam"
 
-[node name="MenuButton" type="Button" parent="PauseOverlay/Center/VBox"]
+[node name="MenuButton" type="Button" parent="PauseOverlay/Center/Panel/VBox"]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-text = "Menü"
+text = "Harita"
 
 [connection signal="pressed" from="TopBar/VBox/Row/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/VBox/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/VBox/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/Panel/VBox/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/Panel/VBox/MenuButton" to="." method="_on_menu_button_pressed"]

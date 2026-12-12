@@ -1,10 +1,15 @@
-[gd_scene format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/level_end.gd" id="1_end"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="3_star"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/level_complete.wav" id="4_win"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/level_fail.wav" id="5_fail"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_star.wav" id="6_starsnd"]
+[ext_resource type="Script" path="res://scripts/ui/juicy_button.gd" id="7_juicy"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="8_glow"]
+[ext_resource type="Material" path="res://assets/fx/additive.tres" id="9_add"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_icons/ui_icons_3.png" id="10_play"]
 
 [node name="LevelEnd" type="Control"]
 layout_mode = 3
@@ -18,6 +23,7 @@ success_sound = ExtResource("4_win")
 fail_sound = ExtResource("5_fail")
 
 [node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.55, 0.55, 0.7, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,9 +34,13 @@ mouse_filter = 2
 texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
-modulate = Color(0.6, 0.6, 0.75, 1)
 
 [node name="ResultSound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="StarSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_starsnd")
+volume_db = -4.0
 bus = &"SFX"
 
 [node name="Center" type="CenterContainer" parent="."]
@@ -41,88 +51,133 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(1200, 0)
+[node name="Panel" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1180, 0)
 layout_mode = 2
-theme_override_constants/separation = 22
 
-[node name="TitleLabel" type="Label" parent="Center/VBox"]
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
-theme_override_font_sizes/font_size = 68
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 64
 text = "Şam'a ulaştın!"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Stars" type="HBoxContainer" parent="Center/VBox"]
+[node name="StarsArea" type="Control" parent="Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+
+[node name="StarGlow" type="TextureRect" parent="Center/Panel/VBox/StarsArea"]
+modulate = Color(1, 0.8, 0.35, 0.35)
+material = ExtResource("9_add")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -200.0
+offset_right = 380.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+
+[node name="Stars" type="HBoxContainer" parent="Center/Panel/VBox/StarsArea"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
-theme_override_constants/separation = 24
+theme_override_constants/separation = 30
 
-[node name="Star1" type="TextureRect" parent="Center/VBox/Stars"]
-custom_minimum_size = Vector2(170, 170)
+[node name="Star1" type="TextureRect" parent="Center/Panel/VBox/StarsArea/Stars"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+size_flags_vertical = 8
+pivot_offset = Vector2(75, 75)
 texture = ExtResource("3_star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Star2" type="TextureRect" parent="Center/VBox/Stars"]
-custom_minimum_size = Vector2(170, 170)
+[node name="Star2" type="TextureRect" parent="Center/Panel/VBox/StarsArea/Stars"]
+custom_minimum_size = Vector2(185, 185)
 layout_mode = 2
+size_flags_vertical = 0
+pivot_offset = Vector2(92, 92)
 texture = ExtResource("3_star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Star3" type="TextureRect" parent="Center/VBox/Stars"]
-custom_minimum_size = Vector2(170, 170)
+[node name="Star3" type="TextureRect" parent="Center/Panel/VBox/StarsArea/Stars"]
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+size_flags_vertical = 8
+pivot_offset = Vector2(75, 75)
 texture = ExtResource("3_star")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ScoreLabel" type="Label" parent="Center/VBox"]
+[node name="ScoreLabel" type="Label" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "Puan: 0"
 horizontal_alignment = 1
 
-[node name="StarsLabel" type="Label" parent="Center/VBox"]
+[node name="StarsLabel" type="Label" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
 layout_mode = 2
+theme_override_font_sizes/font_size = 38
 text = "Yıldız: 0/3"
 horizontal_alignment = 1
 
-[node name="RecordLabel" type="Label" parent="Center/VBox"]
+[node name="RecordLabel" type="Label" parent="Center/Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
+pivot_offset = Vector2(500, 25)
 theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
+theme_override_font_sizes/font_size = 44
 text = "Yeni rekor!"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="Center/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/VBox"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 30
+theme_override_constants/separation = 28
 
-[node name="NextButton" type="Button" parent="Center/VBox/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 130)
+[node name="MenuButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(300, 125)
 layout_mode = 2
-text = "Sonraki şehir"
+text = "Harita"
+script = ExtResource("7_juicy")
 
-[node name="RetryButton" type="Button" parent="Center/VBox/Buttons"]
-custom_minimum_size = Vector2(360, 130)
+[node name="RetryButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(300, 125)
 layout_mode = 2
 text = "Tekrar"
+script = ExtResource("7_juicy")
 
-[node name="MenuButton" type="Button" parent="Center/VBox/Buttons"]
-custom_minimum_size = Vector2(360, 130)
+[node name="NextButton" type="Button" parent="Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 125)
 layout_mode = 2
-text = "Menü"
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 46
+text = "Sonraki şehir"
+script = ExtResource("7_juicy")
 
-[connection signal="pressed" from="Center/VBox/Buttons/NextButton" to="." method="_on_next_pressed"]
-[connection signal="pressed" from="Center/VBox/Buttons/RetryButton" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="Center/VBox/Buttons/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/RetryButton" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/Buttons/NextButton" to="." method="_on_next_pressed"]

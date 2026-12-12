@@ -1,0 +1,213 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/city_card.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/card_sam.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="3_glow"]
+[ext_resource type="Material" path="res://assets/fx/additive.tres" id="4_add"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_round.png" id="5_round"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_button.png" id="6_plate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_icons/ui_icons_2.png" id="7_lock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/star_small.png" id="8_star"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.8, 0.35, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Badge:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_beckon"]
+resource_name = "beckon"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.8, 0.35, 0.25), Color(1, 0.8, 0.35, 0.7), Color(1, 0.8, 0.35, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Badge:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_card"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"beckon": SubResource("Animation_beckon")
+}
+
+[node name="CityCard" type="Button"]
+custom_minimum_size = Vector2(340, 640)
+pivot_offset = Vector2(170, 320)
+theme_override_styles/focus = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/normal = SubResource("empty")
+script = ExtResource("1_card")
+press_scale = 0.95
+art = ExtResource("2_art")
+
+[node name="Glow" type="TextureRect" parent="."]
+modulate = Color(1, 0.8, 0.35, 0)
+material = ExtResource("4_add")
+layout_mode = 0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = 460.0
+offset_bottom = 640.0
+mouse_filter = 2
+texture = ExtResource("3_glow")
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 500.0
+mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lock" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 115.0
+offset_top = 200.0
+offset_right = 225.0
+offset_bottom = 310.0
+mouse_filter = 2
+texture = ExtResource("7_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Badge" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = -30.0
+offset_right = 210.0
+offset_bottom = 50.0
+pivot_offset = Vector2(40, 40)
+mouse_filter = 2
+texture = ExtResource("5_round")
+expand_mode = 1
+
+[node name="Number" type="Label" parent="Badge"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
+theme_override_font_sizes/font_size = 40
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NamePlate" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 440.0
+offset_right = 350.0
+offset_bottom = 552.0
+mouse_filter = 2
+texture = ExtResource("6_plate")
+patch_margin_left = 70
+patch_margin_top = 55
+patch_margin_right = 70
+patch_margin_bottom = 55
+
+[node name="CityName" type="Label" parent="NamePlate"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Şam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 60.0
+offset_top = 560.0
+offset_right = 280.0
+offset_bottom = 630.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Star1" type="TextureRect" parent="Stars"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Stars"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Stars"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Beckon" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_card")
+}

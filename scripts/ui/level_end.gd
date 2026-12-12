@@ -23,15 +23,43 @@ func _ready() -> void:
 	%ScoreLabel.text = lines[1]
 	%StarsLabel.text = lines[2]
 	%RecordLabel.visible = lines.size() > 3
-	var stars := %Stars.get_children()
-	for i in stars.size():
-		(stars[i] as TextureRect).modulate = Color.WHITE if i < result.stars else DIM
 	%NextButton.visible = result.stars >= 1 and result.level < Levels.COUNT - 1
+	_animate_in(result.stars)
+
+
+## Panel yaylanarak açılır, kazanılan yıldızlar tek tek "çın" sesiyle patlar.
+func _animate_in(earned: int) -> void:
+	var panel: Control = %Panel
+	panel.pivot_offset = panel.size / 2.0
+	panel.scale = Vector2(0.85, 0.85)
+	panel.modulate.a = 0.0
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(panel, "scale", Vector2.ONE, 0.45)
+	t.tween_property(panel, "modulate:a", 1.0, 0.25)
+	var stars := %Stars.get_children()
+	for star: TextureRect in stars:
+		star.modulate = DIM
+		star.scale = Vector2.ONE
+	%RecordLabel.scale = Vector2.ZERO
+	await t.finished
+	for i in earned:
+		var star := stars[i] as TextureRect
+		star.modulate = Color.WHITE
+		star.scale = Vector2.ZERO
+		var pop := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		pop.tween_property(star, "scale", Vector2(1.25, 1.25), 0.2)
+		pop.tween_property(star, "scale", Vector2.ONE, 0.15)
+		$StarSound.pitch_scale = 1.0 + 0.12 * i
+		$StarSound.play()
+		await get_tree().create_timer(0.3).timeout
+	if %RecordLabel.visible:
+		create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) \
+			.tween_property(%RecordLabel, "scale", Vector2.ONE, 0.6)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		GameState.go_to(GameState.SCENE_MENU)
+		GameState.go_to_map()
 
 
 func _on_retry_pressed() -> void:
@@ -43,4 +71,4 @@ func _on_next_pressed() -> void:
 
 
 func _on_menu_pressed() -> void:
-	GameState.go_to(GameState.SCENE_MENU)
+	GameState.go_to_map()

@@ -132,6 +132,57 @@ SPRITES: list[dict] = [
                "of the sky fairly empty for a title."},
 ]
 
+# --- arayüz (UI) görselleri: assets/sprites/ui/ ---
+UI_FLAT = "flat front view, perfectly symmetric, game UI asset, crisp clean edges"
+CARD = ("A tall game level-select card artwork: an ornate golden pointed arch frame (mihrab-shaped, Islamic "
+        "geometric details, thick gold border) that fills almost the whole image, and inside the arch {scene}. "
+        "Outside the arch is " + GREEN_BG + ".")
+SPRITES += [
+    {"name": "ui_logo", "kind": "sprite", "subdir": "ui", "aspect": "16:9", "max_side": 1100,
+     "prompt": "A game title logo with exactly this Turkish text on two lines: 'Yıldızların' on the first line and "
+               "'Kervanı' on the second line (note the dotless letter ı in both words). Elegant ornate golden serif "
+               "lettering with subtle arabesque flourishes, warm gold gradient, thick dark indigo outline and soft "
+               "emboss, a small eight-pointed star and a thin crescent ornament above the text. "
+               "Spell the words exactly, no other text, " + GREEN_BG + "."},
+    {"name": "ui_panel", "kind": "sprite", "subdir": "ui", "aspect": "1:1", "max_side": 512,
+     "prompt": "An empty ornate game UI panel: deep indigo (#1B1F3B) fill with very subtle texture, a thin double "
+               "gold border with small eight-pointed star ornaments only at the four corners, rectangular with "
+               "slightly rounded corners, filling most of the image, the center is plain and empty, " + UI_FLAT +
+               ", " + GREEN_BG + "."},
+    {"name": "ui_button", "kind": "sprite", "subdir": "ui", "aspect": "21:9", "max_side": 640,
+     "prompt": "An empty wide game UI button plate: deep blue (#2E3A6B) fill with a soft lighter top highlight, "
+               "thick beveled gold (#F2C94C) border with rounded corners, a tiny diamond ornament at the middle of "
+               "the left and right ends, no text, no icon, " + UI_FLAT + ", " + GREEN_BG + "."},
+    {"name": "ui_button_gold", "kind": "sprite", "subdir": "ui", "aspect": "21:9", "max_side": 640,
+     "prompt": "An empty wide primary game UI button plate: rich warm gold gradient fill (#F2C94C to #C9962E) with a "
+               "glossy top highlight, dark indigo (#1B1F3B) outline, thin inner cream line, rounded corners, a tiny "
+               "diamond ornament at the middle of the left and right ends, no text, no icon, " + UI_FLAT + ", " +
+               GREEN_BG + "."},
+    {"name": "ui_round", "kind": "sprite", "subdir": "ui", "aspect": "1:1", "max_side": 256,
+     "prompt": "An empty round game UI icon button: a deep indigo disc with a thick beveled gold ring and tiny dots "
+               "around the ring, no icon inside, " + UI_FLAT + ", " + GREEN_BG + "."},
+    {"name": "ui_icons", "kind": "sheet", "subdir": "ui", "cols": 4, "rows": 1, "aspect": "21:9", "max_side": 160,
+     "prompt": "Four simple bold flat game UI icons in one row with wide gaps, left to right: a gear (settings), a "
+               "left-pointing arrow (back), a closed padlock, a right-pointing play triangle. Each icon is cream "
+               "(#F5ECD7) with a thick dark indigo outline, all the same size, front view, " + GREEN_BG + "."},
+    {"name": "card_sam", "kind": "sprite", "subdir": "ui", "aspect": "3:4", "max_side": 520,
+     "prompt": CARD.format(scene="the city of Damascus in the year 1100 by day: a great domed mosque with tall "
+                                 "minarets, green orchards and a small river, warm sunlight")},
+    {"name": "card_bagdat", "kind": "sprite", "subdir": "ui", "aspect": "3:4", "max_side": 520,
+     "prompt": CARD.format(scene="Baghdad in the year 1100 in golden afternoon light: round city walls, the Tigris "
+                                 "river with small boats, domes and palm trees")},
+    {"name": "card_buhara", "kind": "sprite", "subdir": "ui", "aspect": "3:4", "max_side": 520,
+     "prompt": CARD.format(scene="Bukhara in the year 1100 at dusk: a tall ornate brick minaret, blue-tiled domes, a "
+                                 "caravanserai with camels, the first stars in a purple sky")},
+    {"name": "card_semerkant", "kind": "sprite", "subdir": "ui", "aspect": "3:4", "max_side": 520,
+     "prompt": CARD.format(scene="Samarkand in the year 1100 at night: turquoise-domed madrasas with mosaic portals, "
+                                 "moonlight and warm lanterns")},
+    {"name": "card_mekke", "kind": "sprite", "subdir": "ui", "aspect": "3:4", "max_side": 520,
+     "prompt": CARD.format(scene="the desert pilgrimage road at night: a small caravan of camels with glowing "
+                                 "lanterns walking toward distant dark mountains under a sky full of stars and a "
+                                 "crescent moon, no buildings")},
+]
+
 
 def load_api_key() -> str:
     env = ROOT / ".env"
@@ -270,12 +321,13 @@ def process(spec: dict, raw: Path) -> None:
     name, kind = spec["name"], spec["kind"]
     img = Image.open(raw)
     if kind == "sprite":
-        out = OUT_DIR / f"{name}.png"
+        out = OUT_DIR / spec.get("subdir", "") / f"{name}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
         im = to_image(crop_alpha(key_green(img)))
         im.thumbnail((spec["max_side"], spec["max_side"]), Image.LANCZOS)
         im.save(out)
     elif kind == "sheet":
-        d = OUT_DIR / "anim" / name
+        d = OUT_DIR / spec.get("subdir", "anim") / name
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.png"):
             old.unlink()

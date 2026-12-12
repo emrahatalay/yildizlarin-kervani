@@ -10,6 +10,8 @@ const SCENE_SETTINGS := "res://scenes/ui/settings.tscn"
 var progress := Progress.new(SaveStore.new())
 var current_level := 0
 var last_result: Dictionary = {}
+## true ise ana menü doğrudan bölüm seçimiyle (Yolculuk Haritası) açılır.
+var open_level_select := false
 
 
 func _ready() -> void:
@@ -29,7 +31,13 @@ func finish_level(score: int, survived: bool) -> void:
 
 func go_to(scene_path: String) -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file.call_deferred(scene_path)
+	Transition.change_scene(scene_path)
+
+
+## Oyundan ya da sonuç ekranından menüye dönerken şehir seçimini açık getirir.
+func go_to_map() -> void:
+	open_level_select = true
+	go_to(SCENE_MENU)
 
 
 func apply_volume(bus_name: String, linear: float) -> void:

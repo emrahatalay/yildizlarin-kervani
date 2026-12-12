@@ -123,4 +123,4 @@ func _on_hud_resume_pressed() -> void:
 
 
 func _on_hud_menu_pressed() -> void:
-	GameState.go_to(GameState.SCENE_MENU)
+	GameState.go_to_map()
