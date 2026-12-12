@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio.gd" id="1_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_menu.wav" id="2_menu"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_game.wav" id="3_game"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="4_click"]
+
+[node name="Audio" type="Node"]
+process_mode = 3
+script = ExtResource("1_audio")
+menu_music = ExtResource("2_menu")
+game_music = ExtResource("3_game")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -3.0
+bus = &"Music"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_click")
+volume_db = -8.0
+bus = &"SFX"

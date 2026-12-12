@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/ui/level_end.gd" id="1_end"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_menu.png" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="3_star"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/level_complete.wav" id="4_win"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/level_fail.wav" id="5_fail"]
 
 [node name="LevelEnd" type="Control"]
 layout_mode = 3
@@ -12,6 +14,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_end")
+success_sound = ExtResource("4_win")
+fail_sound = ExtResource("5_fail")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -25,6 +29,9 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 modulate = Color(0.6, 0.6, 0.75, 1)
+
+[node name="ResultSound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1

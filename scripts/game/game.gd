@@ -32,6 +32,7 @@ func _ready() -> void:
 	hud.show_hearts(caravan.health.hearts)
 	hud.show_time(time_left, level.duration)
 	finished.connect(GameState.finish_level)
+	Audio.play_game_music()
 
 
 func _process(delta: float) -> void:

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_date.wav" id="3_snd"]
 [ext_resource type="Texture2D" path="res://assets/sprites/date.png" id="2_tex"]
 
 
@@ -12,3 +13,7 @@ kind = &"date"
 [node name="Sprite2D" parent="." index="0"]
 scale = Vector2(0.32, 0.32)
 texture = ExtResource("2_tex")
+
+[node name="Sound" parent="." index="2"]
+stream = ExtResource("3_snd")
+volume_db = -4.0

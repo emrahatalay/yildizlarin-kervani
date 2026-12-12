@@ -4,6 +4,7 @@ extends Control
 
 
 func _ready() -> void:
+	Audio.play_menu_music()
 	var store: SaveStore = GameState.progress.store
 	%MusicSlider.value = store.get_setting("music_volume", 0.8)
 	%SfxSlider.value = store.get_setting("sfx_volume", 0.8)

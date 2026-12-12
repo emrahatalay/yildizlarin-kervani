@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" path="res://scenes/game/items/snake.tscn" id="10_snake"]
 [ext_resource type="PackedScene" path="res://scenes/game/items/bandit.tscn" id="11_bandit"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/amb_desert_night.wav" id="12_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/amb_caravan.wav" id="13_steps"]
+
 [node name="Game" type="Node2D"]
 script = ExtResource("1_game")
 
@@ -29,6 +32,20 @@ item_scenes = Dictionary[StringName, PackedScene]({
 })
 
 [node name="Caravan" parent="." instance=ExtResource("4_caravan")]
+
+[node name="Ambience" type="Node" parent="."]
+
+[node name="DesertWind" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("12_wind")
+volume_db = -4.0
+autoplay = true
+bus = &"SFX"
+
+[node name="CaravanSteps" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("13_steps")
+volume_db = -6.0
+autoplay = true
+bus = &"SFX"
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 

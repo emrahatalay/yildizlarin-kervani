@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit.wav" id="3_snd"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bandit_camp.png" id="2_tex"]
 
 
@@ -17,3 +18,7 @@ texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" parent="." index="1"]
 shape = SubResource("Shape_s")
+
+[node name="Sound" parent="." index="2"]
+stream = ExtResource("3_snd")
+volume_db = -2.0

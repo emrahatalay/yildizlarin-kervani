@@ -3,6 +3,11 @@ extends Control
 
 const DIM := Color(0.25, 0.25, 0.35, 0.8)
 
+## Kervan şehre ulaşınca çalan ses.
+@export var success_sound: AudioStream
+## Kervan yolda kalınca çalan ses.
+@export var fail_sound: AudioStream
+
 
 func _ready() -> void:
 	var result := GameState.last_result
@@ -10,6 +15,9 @@ func _ready() -> void:
 		# Sahne doğrudan açıldıysa (F6) gösterecek sonuç yok.
 		GameState.go_to(GameState.SCENE_MENU)
 		return
+	Audio.play_menu_music()
+	$ResultSound.stream = success_sound if result.survived else fail_sound
+	$ResultSound.play()
 	var lines := MenuText.result_lines(result)
 	%TitleLabel.text = lines[0]
 	%ScoreLabel.text = lines[1]

@@ -6,6 +6,7 @@ extends Control
 
 
 func _ready() -> void:
+	Audio.play_menu_music()
 	var progress: Progress = GameState.progress
 	for i in level_buttons.size():
 		var button := level_buttons[i] as Button

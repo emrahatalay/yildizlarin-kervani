@@ -20,10 +20,18 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
-## Kervana değince çağrılır: bir daha çarpışmaz, küçük bir "pop" efektiyle kaybolur.
+## Kervana değince çağrılır: bir daha çarpışmaz, sesini çalar, küçük bir "pop" efektiyle kaybolur.
+## Ses bitene kadar node silinmez (silinseydi ses yarıda kesilirdi).
 func collect() -> void:
 	set_deferred("monitorable", false)
+	speed = 0.0
+	var sound: AudioStreamPlayer = $Sound
+	if sound.stream:
+		sound.play()
 	var tween := create_tween().set_parallel()
-	tween.tween_property(self, "scale", Vector2(1.4, 1.4), 0.15)
-	tween.tween_property(self, "modulate:a", 0.0, 0.15)
-	tween.chain().tween_callback(queue_free)
+	tween.tween_property(sprite, "scale", sprite.scale * 1.4, 0.15)
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.15)
+	await tween.finished
+	if sound.playing:
+		await sound.finished
+	queue_free()

@@ -18,3 +18,6 @@ texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_item")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
