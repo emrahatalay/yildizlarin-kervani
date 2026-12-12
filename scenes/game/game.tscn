@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/game/background.tscn" id="2_bg"]
@@ -11,16 +11,38 @@
 [ext_resource type="PackedScene" path="res://scenes/game/items/sandstorm.tscn" id="9_sandstorm"]
 [ext_resource type="PackedScene" path="res://scenes/game/items/snake.tscn" id="10_snake"]
 [ext_resource type="PackedScene" path="res://scenes/game/items/bandit.tscn" id="11_bandit"]
-
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/amb_desert_night.wav" id="12_wind"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/amb_caravan.wav" id="13_steps"]
+[ext_resource type="PackedScene" path="res://scenes/game/cargo_camel.tscn" id="14_cargo"]
+[ext_resource type="PackedScene" path="res://scenes/game/foreground.tscn" id="15_fg"]
+[ext_resource type="PackedScene" path="res://scenes/game/fx/score_popup.tscn" id="16_popup"]
+[ext_resource type="Script" path="res://scripts/game/game_camera.gd" id="17_cam"]
+[ext_resource type="Texture2D" path="res://assets/fx/streak.tres" id="18_streak"]
+
+[sub_resource type="Gradient" id="Gradient_wind"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.92, 0.84, 0.66, 0, 0.92, 0.84, 0.66, 0.35, 0.92, 0.84, 0.66, 0)
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_game")
+popup_scene = ExtResource("16_popup")
 
 [node name="Background" parent="." instance=ExtResource("2_bg")]
 
-[node name="Spawner" type="Node2D" parent="."]
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CargoCamel2" parent="Actors" instance=ExtResource("14_cargo")]
+position = Vector2(30, 850)
+
+[node name="CargoCamel1" parent="Actors" instance=ExtResource("14_cargo")]
+position = Vector2(260, 850)
+
+[node name="Caravan" parent="Actors" node_paths=PackedStringArray("followers") instance=ExtResource("4_caravan")]
+followers = [NodePath("../CargoCamel1"), NodePath("../CargoCamel2")]
+
+[node name="Spawner" type="Node2D" parent="Actors"]
+y_sort_enabled = true
 script = ExtResource("3_spawner")
 item_scenes = Dictionary[StringName, PackedScene]({
 &"bandit": ExtResource("11_bandit"),
@@ -30,8 +52,36 @@ item_scenes = Dictionary[StringName, PackedScene]({
 &"star": ExtResource("8_star"),
 &"water": ExtResource("6_water")
 })
+lane_top = 690.0
+lane_bottom = 1000.0
 
-[node name="Caravan" parent="." instance=ExtResource("4_caravan")]
+[node name="Foreground" parent="." instance=ExtResource("15_fg")]
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(960, 540)
+script = ExtResource("17_cam")
+target = NodePath("../Actors/Caravan")
+
+[node name="WindSand" type="CPUParticles2D" parent="Camera"]
+position = Vector2(1000, 120)
+amount = 26
+lifetime = 2.2
+preprocess = 2.0
+local_coords = false
+texture = ExtResource("18_streak")
+emission_shape = 3
+emission_rect_extents = Vector2(40, 440)
+direction = Vector2(-1, 0.05)
+spread = 4.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 900.0
+particle_flag_align_y = false
+scale_amount_min = 0.8
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_wind")
 
 [node name="Ambience" type="Node" parent="."]
 
@@ -49,9 +99,9 @@ bus = &"SFX"
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 
-[connection signal="collected" from="Caravan" to="." method="_on_caravan_collected"]
-[connection signal="hit" from="Caravan" to="." method="_on_caravan_hit"]
-[connection signal="destroyed" from="Caravan" to="." method="_on_caravan_destroyed"]
+[connection signal="collected" from="Actors/Caravan" to="." method="_on_caravan_collected"]
+[connection signal="hit" from="Actors/Caravan" to="." method="_on_caravan_hit"]
+[connection signal="destroyed" from="Actors/Caravan" to="." method="_on_caravan_destroyed"]
 [connection signal="pause_pressed" from="HUD" to="." method="_on_hud_pause_pressed"]
 [connection signal="resume_pressed" from="HUD" to="." method="_on_hud_resume_pressed"]
 [connection signal="menu_pressed" from="HUD" to="." method="_on_hud_menu_pressed"]

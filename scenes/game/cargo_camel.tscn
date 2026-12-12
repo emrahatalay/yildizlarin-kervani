@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprites/anim/cargo_camel/cargo_camel_frames.tres" id="1_frames"]
+[ext_resource type="Texture2D" path="res://assets/fx/shadow.tres" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://assets/fx/soft_dot.tres" id="3_dot"]
+
+[sub_resource type="Curve" id="Curve_grow"]
+_data = [Vector2(0, 0.35), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.88, 0.77, 0.56, 0, 0.88, 0.77, 0.56, 0.4, 0.88, 0.77, 0.56, 0)
+
+[node name="CargoCamel" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(2.3, 1.4)
+texture = ExtResource("2_shadow")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(-20, -8)
+amount = 16
+lifetime = 0.9
+local_coords = false
+texture = ExtResource("3_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(100, 6)
+direction = Vector2(-1, -0.5)
+spread = 25.0
+gravity = Vector2(0, -25)
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+damping_min = 20.0
+damping_max = 40.0
+scale_amount_min = 0.5
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_grow")
+color_ramp = SubResource("Gradient_dust")
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.85, 0.85)
+sprite_frames = ExtResource("1_frames")
+autoplay = "default"
+offset = Vector2(0, -120.5)

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/settings.gd" id="1_settings"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bg_menu.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
 
 [node name="Settings" type="Control"]
 layout_mode = 3
@@ -34,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(820, 0)
+custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
 theme_override_constants/separation = 30
 
@@ -70,7 +70,7 @@ step = 0.05
 value = 0.8
 
 [node name="BackButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 text = "Geri"
 

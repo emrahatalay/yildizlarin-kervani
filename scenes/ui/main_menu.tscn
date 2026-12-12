@@ -1,7 +1,47 @@
-[gd_scene format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bg_menu.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/anim/lead_camel/lead_camel_frames.tres" id="3_lead"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/anim/cargo_camel/cargo_camel_frames.tres" id="4_cargo"]
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuCaravan:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-200, 1040)]
+}
+
+[sub_resource type="Animation" id="Animation_walk_across"]
+resource_name = "walk_across"
+length = 40.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuCaravan:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 40),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-200, 1040), Vector2(2500, 1040)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"walk_across": SubResource("Animation_walk_across")
+}
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -24,6 +64,32 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="MenuCaravan" type="Node2D" parent="."]
+position = Vector2(-200, 1040)
+modulate = Color(0.55, 0.55, 0.75, 1)
+
+[node name="Lead" type="AnimatedSprite2D" parent="MenuCaravan"]
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("3_lead")
+autoplay = "default"
+offset = Vector2(0, -161.5)
+
+[node name="Cargo1" type="AnimatedSprite2D" parent="MenuCaravan"]
+position = Vector2(-130, 0)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("4_cargo")
+autoplay = "default"
+frame = 2
+offset = Vector2(0, -120.5)
+
+[node name="Cargo2" type="AnimatedSprite2D" parent="MenuCaravan"]
+position = Vector2(-260, 0)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("4_cargo")
+autoplay = "default"
+frame = 4
+offset = Vector2(0, -120.5)
+
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -31,75 +97,88 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 90
-theme_override_constants/margin_top = 200
-theme_override_constants/margin_right = 90
-theme_override_constants/margin_bottom = 110
+theme_override_constants/margin_left = 110
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 110
+theme_override_constants/margin_bottom = 70
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="HBox" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 60
 
-[node name="Title" type="Label" parent="Margin/VBox"]
+[node name="TitleBox" type="VBoxContainer" parent="Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Margin/HBox/TitleBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
-theme_override_constants/outline_size = 18
-theme_override_font_sizes/font_size = 104
+theme_override_colors/font_outline_color = Color(0.106, 0.122, 0.231, 1)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 120
 text = "Yıldızların
 Kervanı"
-horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Margin/VBox"]
+[node name="Subtitle" type="Label" parent="Margin/HBox/TitleBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 42
+theme_override_colors/font_outline_color = Color(0.106, 0.122, 0.231, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
 text = "Yıldızlara bak, yolunu bul."
-horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Margin/VBox"]
+[node name="LevelBox" type="VBoxContainer" parent="Margin/HBox"]
+custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 18
 
-[node name="Levels" type="VBoxContainer" parent="Margin/VBox"]
+[node name="Levels" type="VBoxContainer" parent="Margin/HBox/LevelBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 16
 
-[node name="Level1" type="Button" parent="Margin/VBox/Levels"]
-custom_minimum_size = Vector2(0, 130)
+[node name="Level1" type="Button" parent="Margin/HBox/LevelBox/Levels"]
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 text = "1. Bölüm"
 
-[node name="Level2" type="Button" parent="Margin/VBox/Levels"]
-custom_minimum_size = Vector2(0, 130)
+[node name="Level2" type="Button" parent="Margin/HBox/LevelBox/Levels"]
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 text = "2. Bölüm"
 
-[node name="Level3" type="Button" parent="Margin/VBox/Levels"]
-custom_minimum_size = Vector2(0, 130)
+[node name="Level3" type="Button" parent="Margin/HBox/LevelBox/Levels"]
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 text = "3. Bölüm"
 
-[node name="Level4" type="Button" parent="Margin/VBox/Levels"]
-custom_minimum_size = Vector2(0, 130)
+[node name="Level4" type="Button" parent="Margin/HBox/LevelBox/Levels"]
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 text = "4. Bölüm"
 
-[node name="Level5" type="Button" parent="Margin/VBox/Levels"]
-custom_minimum_size = Vector2(0, 130)
+[node name="Level5" type="Button" parent="Margin/HBox/LevelBox/Levels"]
+custom_minimum_size = Vector2(0, 112)
 layout_mode = 2
 text = "5. Bölüm"
 
-[node name="SettingsButton" type="Button" parent="Margin/VBox"]
-custom_minimum_size = Vector2(0, 120)
+[node name="SettingsButton" type="Button" parent="Margin/HBox/LevelBox"]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 40
-text = "  Ayarlar  "
+text = "Ayarlar"
 
-[connection signal="pressed" from="Margin/VBox/Levels/Level1" to="." method="_on_level_pressed" binds= [0]]
-[connection signal="pressed" from="Margin/VBox/Levels/Level2" to="." method="_on_level_pressed" binds= [1]]
-[connection signal="pressed" from="Margin/VBox/Levels/Level3" to="." method="_on_level_pressed" binds= [2]]
-[connection signal="pressed" from="Margin/VBox/Levels/Level4" to="." method="_on_level_pressed" binds= [3]]
-[connection signal="pressed" from="Margin/VBox/Levels/Level5" to="." method="_on_level_pressed" binds= [4]]
-[connection signal="pressed" from="Margin/VBox/SettingsButton" to="." method="_on_settings_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_menu")
+}
+autoplay = &"walk_across"
+
+[connection signal="pressed" from="Margin/HBox/LevelBox/Levels/Level1" to="." method="_on_level_pressed" binds= [0]]
+[connection signal="pressed" from="Margin/HBox/LevelBox/Levels/Level2" to="." method="_on_level_pressed" binds= [1]]
+[connection signal="pressed" from="Margin/HBox/LevelBox/Levels/Level3" to="." method="_on_level_pressed" binds= [2]]
+[connection signal="pressed" from="Margin/HBox/LevelBox/Levels/Level4" to="." method="_on_level_pressed" binds= [3]]
+[connection signal="pressed" from="Margin/HBox/LevelBox/Levels/Level5" to="." method="_on_level_pressed" binds= [4]]
+[connection signal="pressed" from="Margin/HBox/LevelBox/SettingsButton" to="." method="_on_settings_pressed"]

@@ -1,26 +1,315 @@
-[gd_scene format=3]
+[gd_scene load_steps=24 format=3]
 
-[ext_resource type="Script" path="res://scripts/game/scrolling_background.gd" id="1_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bg_desert_night.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/game/background.gd" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/sky_day.png" id="2_skyday"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/sky_night.png" id="3_skynight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/moon.png" id="4_moon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sun.png" id="5_sun"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="6_glow"]
+[ext_resource type="Material" path="res://assets/fx/additive.tres" id="7_add"]
+[ext_resource type="Texture2D" path="res://assets/fx/soft_dot.tres" id="8_dot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cloud.png" id="9_cloud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/far_mountains.png" id="10_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/mid_dunes.png" id="11_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg/ground.png" id="12_ground"]
+[ext_resource type="Texture2D" path="res://assets/sprites/palm_tall.png" id="13_palm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/palm_pair.png" id="14_pair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rock_shrub.png" id="15_rock"]
+
+[sub_resource type="Gradient" id="Gradient_twinkle"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.95, 0.8, 1, 1, 0.95, 0.8, 0)
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sky/Celestial/Bob:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ambient"]
+resource_name = "ambient"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sky/Celestial/Bob:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(6, -12), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sky/Celestial/Bob/CelestialGlow:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(3.4, 3.4), Vector2(3.8, 3.8), Vector2(3.5, 3.5), Vector2(3.9, 3.9), Vector2(3.4, 3.4)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sky/Celestial/Bob/Moon:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.05, 0.05, -0.05]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sky/Celestial/Bob/Sun:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(0.74, 0.74), Vector2(0.7, 0.7)]
+}
+
+[sub_resource type="Animation" id="Animation_sway"]
+resource_name = "sway"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackPalms/PalmA:skew")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.05, 0.05, -0.05]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackPalms/PalmB:skew")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.05, -0.05, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackPalms/PalmC:skew")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.04, -0.06, 0.04]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ground/Palm:skew")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.04, 0.06, -0.04]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bg"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"ambient": SubResource("Animation_ambient"),
+&"sway": SubResource("Animation_sway")
+}
 
 [node name="Background" type="Node2D"]
-modulate = Color(0.58, 0.6, 0.8, 1)
 script = ExtResource("1_bg")
 
-[node name="Tiles" type="Node2D" parent="."]
+[node name="Sky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
 
-[node name="A" type="Sprite2D" parent="Tiles"]
-position = Vector2(540, 1296)
-scale = Vector2(1.35, 1.35)
-texture = ExtResource("2_tex")
+[node name="SkyDay" type="Sprite2D" parent="Sky"]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("2_skyday")
+centered = false
 
-[node name="AFlipped" type="Sprite2D" parent="Tiles"]
-position = Vector2(540, -1296)
-scale = Vector2(1.35, 1.35)
-texture = ExtResource("2_tex")
-flip_v = true
+[node name="SkyNight" type="Sprite2D" parent="Sky"]
+unique_name_in_owner = true
+texture = ExtResource("3_skynight")
+centered = false
 
-[node name="A2" type="Sprite2D" parent="Tiles"]
-position = Vector2(540, -3888)
-scale = Vector2(1.35, 1.35)
-texture = ExtResource("2_tex")
+[node name="Twinkles" type="CPUParticles2D" parent="Sky"]
+unique_name_in_owner = true
+material = ExtResource("7_add")
+position = Vector2(960, 260)
+amount = 40
+lifetime = 3.0
+preprocess = 3.0
+texture = ExtResource("8_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(960, 250)
+gravity = Vector2(0, 0)
+scale_amount_min = 0.08
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_twinkle")
+
+[node name="Celestial" type="Node2D" parent="Sky"]
+unique_name_in_owner = true
+position = Vector2(1500, 250)
+
+[node name="Bob" type="Node2D" parent="Sky/Celestial"]
+
+[node name="CelestialGlow" type="Sprite2D" parent="Sky/Celestial/Bob"]
+unique_name_in_owner = true
+material = ExtResource("7_add")
+scale = Vector2(3.4, 3.4)
+texture = ExtResource("6_glow")
+modulate = Color(0.75, 0.82, 1, 0.55)
+
+[node name="Moon" type="Sprite2D" parent="Sky/Celestial/Bob"]
+unique_name_in_owner = true
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_moon")
+
+[node name="Sun" type="Sprite2D" parent="Sky/Celestial/Bob"]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_sun")
+
+[node name="Clouds" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(2600, 0)
+autoscroll = Vector2(-14, 0)
+repeat_times = 2
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+position = Vector2(380, 150)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_cloud")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+position = Vector2(1250, 250)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_cloud")
+flip_h = true
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+position = Vector2(2100, 120)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_cloud")
+
+[node name="Far" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+scroll_scale = Vector2(0.12, 1)
+repeat_size = Vector2(1536, 0)
+repeat_times = 3
+
+[node name="Mountains" type="Sprite2D" parent="Far"]
+position = Vector2(0, 254)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("10_far")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(1408, 0)
+repeat_times = 3
+
+[node name="Dunes" type="Sprite2D" parent="Mid"]
+position = Vector2(0, 312)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_mid")
+centered = false
+
+[node name="BackPalms" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+scroll_scale = Vector2(0.55, 1)
+repeat_size = Vector2(2400, 0)
+repeat_times = 2
+
+[node name="PalmA" type="Sprite2D" parent="BackPalms"]
+modulate = Color(0.82, 0.84, 0.95, 1)
+position = Vector2(260, 630)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("13_palm")
+offset = Vector2(0, -350)
+
+[node name="PalmB" type="Sprite2D" parent="BackPalms"]
+modulate = Color(0.82, 0.84, 0.95, 1)
+position = Vector2(1150, 625)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("14_pair")
+offset = Vector2(0, -280)
+
+[node name="PalmC" type="Sprite2D" parent="BackPalms"]
+modulate = Color(0.82, 0.84, 0.95, 1)
+position = Vector2(1520, 632)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("13_palm")
+offset = Vector2(0, -350)
+flip_h = true
+
+[node name="Ground" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+repeat_size = Vector2(1587.2, 0)
+repeat_times = 3
+
+[node name="Sand" type="Sprite2D" parent="Ground"]
+position = Vector2(0, 584)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("12_ground")
+centered = false
+
+[node name="Palm" type="Sprite2D" parent="Ground"]
+position = Vector2(1180, 668)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_pair")
+offset = Vector2(0, -280)
+
+[node name="Rock" type="Sprite2D" parent="Ground"]
+position = Vector2(420, 672)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("15_rock")
+offset = Vector2(0, -46)
+
+[node name="AmbientPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bg")
+}
+autoplay = &"ambient"
+
+[node name="SwayPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bg")
+}
+autoplay = &"sway"

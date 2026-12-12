@@ -1,13 +1,19 @@
-"""Yıldızların Kervanı sprite üretici (Nano Banana 3 / gemini-nano-banana-3).
+"""Yıldızların Kervanı görsel üretici (Nano Banana 3 / gemini-nano-banana-3), yatay (side-scroller) sürüm.
 
 Kullanım:
-    tools/.venv/bin/python tools/generate_sprites.py            # eksik olanları üret
-    tools/.venv/bin/python tools/generate_sprites.py --only star snake
-    tools/.venv/bin/python tools/generate_sprites.py --force    # hepsini yeniden üret
+    tools/.venv/bin/python tools/generate_sprites.py              # eksik olanları üret
+    tools/.venv/bin/python tools/generate_sprites.py --only snake  # yalnızca biri
+    tools/.venv/bin/python tools/generate_sprites.py --force       # hepsini yeniden üret
+    tools/.venv/bin/python tools/generate_sprites.py --process     # API'ye gitmeden yalnızca ham dosyaları yeniden işle
+
+Türler:
+    sprite : tek görsel, yeşil zemin şeffaflaştırılır          -> assets/sprites/<ad>.png
+    sheet  : animasyon kareleri ızgarası, kareler ayrılır     -> assets/sprites/anim/<ad>/<ad>_0.png ...
+    strip  : yatayda dikişsiz tekrarlayan katman (üstü şeffaf) -> assets/sprites/bg/<ad>.png
+    full   : tam ekran görsel (şeffaflık yok)                  -> assets/sprites/bg/<ad>.png
 
 API anahtarı proje kökündeki .env dosyasından (GEMINI_API_KEY) okunur.
-Ham çıktı assets/sprites/raw/ altına, şeffaflaştırılmış ve kırpılmış sprite assets/sprites/ altına yazılır.
-Stil tutarlılığı: önce `caravan` üretilir, diğer tüm sprite'lar ona referans görsel olarak bakarak üretilir.
+Stil tutarlılığı: lead_camel önce üretilir, diğerleri ona referans olarak bakar.
 """
 from __future__ import annotations
 
@@ -16,10 +22,13 @@ import base64
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "assets" / "sprites" / "raw"
@@ -27,50 +36,100 @@ OUT_DIR = ROOT / "assets" / "sprites"
 MODEL = "gemini-nano-banana-3"
 ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
-# Sabit stil tarifi: her istemin başına eklenir.
 STYLE = (
-    "2D mobile game art, clean flat vector style with soft cel shading and subtle grain, "
-    "thick smooth dark-indigo outlines (#1B1F3B), warm moonlit night lighting, "
-    "set on the Silk Road in the year 1100. Limited palette: night indigo #1B1F3B, deep blue #2E3A6B, "
-    "sand #C2A878, warm sand #E0C58F, gold #F2C94C, terracotta #A0522D, palm green #3E7D3E, cream #F5ECD7. "
-    "No text, no letters, no watermark, no UI frame. "
+    "2D side-scrolling mobile game art, clean flat vector style with soft cel shading and subtle grain, "
+    "thick smooth dark-indigo outlines (#1B1F3B), warm lighting, set on the Silk Road in the year 1100. "
+    "Limited palette: night indigo #1B1F3B, deep blue #2E3A6B, sand #C2A878, warm sand #E0C58F, gold #F2C94C, "
+    "terracotta #A0522D, palm green #3E7D3E, cream #F5ECD7. No text, no letters, no watermark, no UI frame. "
     "No depictions of prophets, angels or holy figures; no faces in close-up."
 )
-SPRITE_RULES = (
-    "Single isolated game sprite, centered, fully inside the frame with generous margin, "
-    "viewed from a top-down three-quarter angle as in a vertical scrolling game, "
-    "on a perfectly flat solid pure green background (#00FF00) with no shadow, gradient or texture on the background, "
-    "and no green colors inside the object itself."
-)
+GREEN_BG = ("on a perfectly flat solid pure green background (#00FF00) with no shadow, gradient or texture on the "
+            "background, and no green colors inside the objects themselves")
+SIDE = "seen from the side, as in a side-scrolling game, facing and moving to the RIGHT"
+
+
+def sheet_prompt(subject: str, motion: str, cols: int, rows: int) -> str:
+    n = cols * rows
+    return (f"A game animation sprite sheet: exactly {n} frames arranged in a grid of {cols} columns and {rows} rows, "
+            f"read left to right, top to bottom. Every frame shows the SAME {subject}, {SIDE}, identical size, "
+            f"identical design, colors and proportions, at the same position inside its cell; only the pose changes "
+            f"to show {motion}, forming one smooth seamless looping cycle. Each frame is fully separated from the "
+            f"others by wide empty gaps, nothing touches the cell borders, {GREEN_BG}.")
+
 
 SPRITES: list[dict] = [
-    {"name": "caravan", "aspect": "1:1", "sprite": True,
-     "prompt": "Seen from high above and behind (bird's-eye view, camera looking down at about 60 degrees): "
-               "a compact caravan of two camels walking AWAY from the viewer, heading straight up toward the top edge "
-               "of the image, one camel directly behind the other, we see their backs and humps, not their sides. "
-               "The front camel carries a young caravan leader in a cream robe and turban seen from behind, "
-               "a brass lantern glowing gold, colorful saddle bags with geometric patterns. "
-               "The whole group fits in a roughly square, compact shape."},
-    {"name": "water", "aspect": "1:1", "sprite": True,
-     "prompt": "A leather waterskin next to a small terracotta water jug with a few sparkling water droplets."},
-    {"name": "date", "aspect": "1:1", "sprite": True,
-     "prompt": "A shiny cluster of ripe brown dates on a small golden stem, appetizing."},
-    {"name": "star", "aspect": "1:1", "sprite": True,
-     "prompt": "A glowing golden eight-pointed Islamic geometric star, radiant, gentle soft glow halo."},
-    {"name": "sandstorm", "aspect": "1:1", "sprite": True,
-     "prompt": "A swirling round sandstorm cloud of tan and sand-colored dust spirals, menacing but stylized."},
-    {"name": "snake", "aspect": "1:1", "sprite": True,
-     "prompt": "A coiled sand-colored desert viper with terracotta markings, raised head, stylized and readable, not gory."},
-    {"name": "bandit_camp", "aspect": "1:1", "sprite": True,
-     "prompt": "A small bandit camp: a dark ragged tent, a crackling campfire and scattered crates and spears, no people."},
-    {"name": "bg_desert_night", "aspect": "9:16", "sprite": False,
-     "prompt": "Full-screen vertical game background seen from above: dark night desert sand dunes with gentle ripples, "
-               "subtle moonlight, a few scattered small rocks and dry shrubs at the edges, the center kept calm and empty "
-               "so gameplay objects stay readable, low contrast."},
-    {"name": "bg_menu", "aspect": "9:16", "sprite": False,
-     "prompt": "Vertical title-screen illustration: a deep starry night sky with a bright Milky Way filling the upper half, "
-               "and in the lower third a distant silhouette of a camel caravan crossing dunes toward a faraway city with domes "
-               "and minarets on the horizon. Calm, wonder-filled, leave empty sky space at the top for a title."},
+    # --- animasyonlu kareler ---
+    {"name": "lead_camel", "kind": "sheet", "cols": 3, "rows": 2, "aspect": "16:9", "max_side": 440,
+     "prompt": sheet_prompt(
+         "camel carrying a young caravan leader in a cream robe and turban who holds a glowing brass lantern, "
+         "colorful saddle bags with geometric patterns",
+         "a calm camel walk cycle: legs stepping in sequence, head and neck bobbing gently, the rider swaying slightly",
+         3, 2)},
+    {"name": "cargo_camel", "kind": "sheet", "cols": 3, "rows": 2, "aspect": "16:9", "max_side": 400,
+     "prompt": sheet_prompt(
+         "camel without rider carrying rolled carpets, clay jugs and patterned saddle bags",
+         "a calm camel walk cycle: legs stepping in sequence, head and neck bobbing gently",
+         3, 2)},
+    {"name": "snake", "kind": "sheet", "cols": 3, "rows": 2, "aspect": "16:9", "max_side": 300,
+     "prompt": sheet_prompt(
+         "sand-colored desert viper with terracotta diamond markings, head raised, stylized and readable, not gory",
+         "slithering: the body's S-curve wave travels along the body and the tongue flicks",
+         3, 2)},
+    {"name": "sandstorm", "kind": "sheet", "cols": 3, "rows": 2, "aspect": "16:9", "max_side": 340,
+     "prompt": sheet_prompt(
+         "swirling dust devil, a small tornado of tan sand and dust spirals, taller than wide",
+         "spinning: the spiral bands rotate and small sand puffs orbit around it",
+         3, 2)},
+    {"name": "campfire", "kind": "sheet", "cols": 2, "rows": 2, "aspect": "1:1", "max_side": 200,
+     "prompt": sheet_prompt(
+         "small campfire of crossed logs with warm orange and gold flames",
+         "flickering flames rising and changing shape",
+         2, 2)},
+    # --- tek görseller ---
+    {"name": "bandit_tent", "kind": "sprite", "aspect": "4:3", "max_side": 420,
+     "prompt": f"A dark ragged bandit tent with leaning spears, a few wooden crates and sacks beside it, no people, "
+               f"no fire, {SIDE}, {GREEN_BG}."},
+    {"name": "palm_tall", "kind": "sprite", "aspect": "2:3", "max_side": 700,
+     "prompt": f"A single tall date palm tree with a slightly curved trunk, full tree from the sand at its base to "
+               f"its crown of fronds, hanging date clusters, side view, {GREEN_BG}."},
+    {"name": "palm_pair", "kind": "sprite", "aspect": "1:1", "max_side": 560,
+     "prompt": f"Two small date palm trees growing together with a low desert bush at their base, side view, full "
+               f"plants from base to top, {GREEN_BG}."},
+    {"name": "rock_shrub", "kind": "sprite", "aspect": "4:3", "max_side": 320,
+     "prompt": f"A low weathered sandstone rock with a small dry desert shrub beside it, side view, {GREEN_BG}."},
+    {"name": "moon", "kind": "sprite", "aspect": "1:1", "max_side": 260,
+     "prompt": f"A large luminous pale golden crescent moon with soft craters, no glow halo, no stars, {GREEN_BG}."},
+    {"name": "sun", "kind": "sprite", "aspect": "1:1", "max_side": 260,
+     "prompt": f"A warm bright golden sun disc with a soft lighter center, simple and round, no rays, no glow halo, "
+               f"{GREEN_BG}."},
+    {"name": "cloud", "kind": "sprite", "aspect": "16:9", "max_side": 520,
+     "prompt": f"A single soft wispy cream-colored desert cloud, flat stylized, {GREEN_BG}."},
+    # --- arka plan katmanları ---
+    {"name": "sky_night", "kind": "full", "aspect": "16:9", "size": (1920, 1080),
+     "prompt": "Full-screen game background: a deep night sky only, smooth gradient from dark indigo at the top to a "
+               "lighter deep blue near the bottom, many small twinkling stars and a faint Milky Way band, no moon, "
+               "no ground, no landscape, no clouds."},
+    {"name": "sky_day", "kind": "full", "aspect": "16:9", "size": (1920, 1080),
+     "prompt": "Full-screen game background: a clear warm desert daytime sky only, smooth gradient from rich blue at "
+               "the top to pale warm cream near the bottom, no sun, no clouds, no ground, no landscape."},
+    {"name": "far_mountains", "kind": "strip", "aspect": "21:9", "width": 2560,
+     "prompt": f"A wide panoramic side-view game background layer, horizontally seamless so the left and right edges "
+               f"match: in the lower half, distant hazy bluish mountains and, small on the horizon, the silhouette of "
+               f"a walled city with domes and minarets. The upper half is {GREEN_BG}."},
+    {"name": "mid_dunes", "kind": "strip", "aspect": "21:9", "width": 2560,
+     "prompt": f"A wide panoramic side-view game background layer, horizontally seamless so the left and right edges "
+               f"match: rolling warm sand dunes in the middle distance filling the lower 55% of the image, soft wind "
+               f"ripples and shadows, a few tiny far palm silhouettes. The upper part is {GREEN_BG}."},
+    {"name": "ground", "kind": "strip", "aspect": "21:9", "width": 2560,
+     "prompt": f"A wide panoramic side-view game ground layer, horizontally seamless so the left and right edges "
+               f"match: a flat sandy desert caravan path seen from the side at a slight top-down angle, filling the "
+               f"lower 62% of the image completely to the bottom edge, with soft ripples, footprints and small "
+               f"pebbles, the top edge of the sand is a gentle uneven line. Everything above the sand is {GREEN_BG}."},
+    {"name": "bg_menu_wide", "kind": "full", "aspect": "16:9", "size": (1920, 1080),
+     "prompt": "Wide title-screen illustration: a deep starry night sky with a bright Milky Way and a crescent moon, "
+               "golden sand dunes below, on the right a camel caravan silhouette crossing the dunes toward a far city "
+               "with domes and minarets on the horizon, a few palm trees. Calm and wonder-filled; keep the left half "
+               "of the sky fairly empty for a title."},
 ]
 
 
@@ -86,19 +145,18 @@ def load_api_key() -> str:
     return key
 
 
-def generate(spec: dict, key: str, reference: Path | None) -> bytes:
-    text = f"{STYLE}\n\n{SPRITE_RULES if spec['sprite'] else ''}\n\nSubject: {spec['prompt']}"
+def generate(spec: dict, key: str, references: list[Path]) -> bytes:
+    text = f"{STYLE}\n\nSubject: {spec['prompt']}"
     parts: list[dict] = []
-    if reference is not None:
-        parts.append({"inlineData": {"mimeType": "image/png",
-                                     "data": base64.b64encode(reference.read_bytes()).decode()}})
-        text = ("Match the exact art style, outline thickness, shading and palette of the reference image, "
-                "but draw a completely different subject.\n\n" + text)
+    for ref in references:
+        parts.append({"inlineData": {"mimeType": "image/jpeg" if ref.read_bytes()[:3] == b"\xff\xd8\xff" else "image/png",
+                                     "data": base64.b64encode(ref.read_bytes()).decode()}})
+    if references:
+        text = ("Match the exact art style, outline thickness, shading and palette of the reference image(s), "
+                "but draw the new subject described below.\n\n" + text)
     parts.append({"text": text})
-    body = {
-        "contents": [{"parts": parts}],
-        "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": spec["aspect"]}},
-    }
+    body = {"contents": [{"parts": parts}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": spec["aspect"]}}}
     req = urllib.request.Request(ENDPOINT, data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
@@ -113,59 +171,179 @@ def generate(spec: dict, key: str, reference: Path | None) -> bytes:
     raise RuntimeError(f"Görsel dönmedi: {json.dumps(data)[:500]}")
 
 
-def key_out_green(src: Path, dst: Path, max_side: int = 512) -> None:
-    """Yeşil zemini şeffaf yapar, yeşil taşmasını giderir, nesneye kırpar, en uzun kenarı max_side'a indirir."""
-    img = Image.open(src).convert("RGBA")
-    px = img.load()
-    w, h = img.size
-    for y in range(h):
-        for x in range(w):
-            r, g, b, a = px[x, y]
-            dominance = g - max(r, b)
-            if dominance > 90 and g > 120:
-                px[x, y] = (0, 0, 0, 0)
-            elif dominance > 25:
-                # kenar pikseli: yarı saydam yap ve yeşili bastır
-                alpha = max(0, min(255, int(255 * (1 - (dominance - 25) / 65))))
-                px[x, y] = (r, min(g, max(r, b)), b, min(a, alpha))
-    bbox = img.getbbox()
-    if bbox:
-        pad = 8
-        img = img.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(w, bbox[2] + pad), min(h, bbox[3] + pad)))
-    img.thumbnail((max_side, max_side), Image.LANCZOS)
-    img.save(dst)
+# ---------- görsel işleme ----------
+
+def key_green(img: Image.Image) -> np.ndarray:
+    """Yeşil zemini şeffaf yapar, kenarlardaki yeşil taşmasını bastırır. RGBA float dizi döner."""
+    a = np.asarray(img.convert("RGBA")).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    dom = g - np.maximum(r, b)
+    alpha = np.clip(1 - (dom - 25) / 65, 0, 1)
+    alpha[(dom > 90) & (g > 120)] = 0
+    a[..., 1] = np.where(dom > 0, np.minimum(g, np.maximum(r, b)), g)
+    a[..., 3] = np.minimum(a[..., 3], alpha * 255)
+    return a
+
+
+def to_image(a: np.ndarray) -> Image.Image:
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+
+def crop_alpha(a: np.ndarray, pad: int = 6) -> np.ndarray:
+    ys, xs = np.nonzero(a[..., 3] > 20)
+    if len(xs) == 0:
+        return a
+    return a[max(0, ys.min() - pad):ys.max() + pad + 1, max(0, xs.min() - pad):xs.max() + pad + 1]
+
+
+def runs(mask: np.ndarray, min_gap: int) -> list[tuple[int, int]]:
+    """True olan bölgeleri (başlangıç, bitiş) olarak döndürür; min_gap'ten kısa boşlukları birleştirir."""
+    idx = np.nonzero(mask)[0]
+    if len(idx) == 0:
+        return []
+    out = [[idx[0], idx[0]]]
+    for i in idx[1:]:
+        if i - out[-1][1] <= min_gap:
+            out[-1][1] = i
+        else:
+            out.append([i, i])
+    return [(s, e + 1) for s, e in out]
+
+
+def split_sheet(a: np.ndarray, cols: int, rows: int) -> list[np.ndarray]:
+    """Kareleri boşluklara bakarak ayırır; bulamazsa eşit ızgaraya böler."""
+    h, w = a.shape[:2]
+    solid = a[..., 3] > 40
+    row_runs = [r for r in runs(solid.any(axis=1), h // 40) if r[1] - r[0] > h // (rows * 4)]
+    frames: list[np.ndarray] = []
+    if len(row_runs) == rows:
+        for (y0, y1) in row_runs:
+            band = a[y0:y1]
+            col_runs = [c for c in runs((band[..., 3] > 40).any(axis=0), w // 60) if c[1] - c[0] > w // (cols * 5)]
+            if len(col_runs) != cols:
+                break
+            frames += [band[:, x0:x1] for (x0, x1) in col_runs]
+    if len(frames) != cols * rows:
+        print(f"    uyarı: kareler boşluktan ayrılamadı ({len(frames)}), eşit ızgaraya bölünüyor")
+        cw, ch = w // cols, h // rows
+        frames = [a[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] for r in range(rows) for c in range(cols)]
+    return [crop_alpha(f) for f in frames]
+
+
+def normalize_frames(frames: list[np.ndarray], max_side: int) -> list[Image.Image]:
+    """Tüm kareleri aynı tuvale, tabanları ve yatay merkezleri hizalı olarak yerleştirir."""
+    # Yatay hizalama: bacaklar oynadıkça sınır kutusu değişir; titremesin diye gövdenin
+    # (üst %60) ağırlık merkezine göre hizala.
+    def body_cx(f: np.ndarray) -> float:
+        top = f[: int(f.shape[0] * 0.6), :, 3]
+        xs = np.arange(f.shape[1])
+        return float((top.sum(axis=0) * xs).sum() / max(top.sum(), 1))
+
+    cxs = [body_cx(f) for f in frames]
+    left = max(cxs)  # her karenin merkezden soluna kalan en geniş pay
+    right = max(f.shape[1] - c for f, c in zip(frames, cxs))
+    W = int(np.ceil(left + right))
+    H = max(f.shape[0] for f in frames)
+    out = []
+    for f, c in zip(frames, cxs):
+        canvas = np.zeros((H, W, 4), np.float32)
+        fh, fw = f.shape[:2]
+        x = int(round(left - c))
+        canvas[H - fh:H, x:x + fw] = f
+        out.append(to_image(canvas))
+    scale = min(1.0, max_side / max(W, H))
+    if scale < 1.0:
+        out = [im.resize((round(W * scale), round(H * scale)), Image.LANCZOS) for im in out]
+    return out
+
+
+def make_tileable(a: np.ndarray, frac: float = 0.15) -> np.ndarray:
+    """Sağ kenarı sol kenara karıştırıp keser: sonuç yatayda dikişsiz tekrarlar."""
+    w = a.shape[1]
+    k = int(w * frac)
+    ramp = np.linspace(0, 1, k)[None, :, None]
+    blended = a[:, w - k:] * (1 - ramp) + a[:, :k] * ramp
+    return np.concatenate([blended, a[:, k:w - k]], axis=1)
+
+
+def process(spec: dict, raw: Path) -> None:
+    name, kind = spec["name"], spec["kind"]
+    img = Image.open(raw)
+    if kind == "sprite":
+        out = OUT_DIR / f"{name}.png"
+        im = to_image(crop_alpha(key_green(img)))
+        im.thumbnail((spec["max_side"], spec["max_side"]), Image.LANCZOS)
+        im.save(out)
+    elif kind == "sheet":
+        d = OUT_DIR / "anim" / name
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.glob("*.png"):
+            old.unlink()
+        frames = normalize_frames(split_sheet(key_green(img), spec["cols"], spec["rows"]), spec["max_side"])
+        for i, f in enumerate(frames):
+            f.save(d / f"{name}_{i}.png")
+        out = d
+    elif kind == "strip":
+        a = key_green(img)
+        # Katman kenarında yeşilimsi saçak kalmasın: yeşile kaçan yarı saydam pikselleri sil, kenarı 2 px içeri çek.
+        rgb = a[..., :3]
+        greenish = (rgb[..., 1] > rgb[..., 0] * 0.98) & (rgb[..., 1] > rgb[..., 2] * 1.15) & (a[..., 3] < 250)
+        a[..., 3][greenish] = 0
+        alpha = Image.fromarray(a[..., 3].astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+        a[..., 3] = np.asarray(alpha).astype(np.float32)
+        # tamamen boş üst satırları at, alt kenara kadar olan kısmı koru
+        rows = np.nonzero((a[..., 3] > 20).any(axis=1))[0]
+        a = a[max(0, rows.min() - 4):]
+        a = make_tileable(a)
+        im = to_image(a)
+        w = spec["width"]
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        out = OUT_DIR / "bg" / f"{name}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im.save(out)
+    else:  # full
+        out = OUT_DIR / "bg" / f"{name}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.convert("RGB").resize(spec["size"], Image.LANCZOS).save(out)
+    print(f"  -> {out.relative_to(ROOT)}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", nargs="*", help="yalnızca bu adları üret")
-    ap.add_argument("--force", action="store_true", help="var olanları da yeniden üret")
+    ap.add_argument("--only", nargs="*")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--process", action="store_true", help="yalnızca ham dosyaları yeniden işle")
     args = ap.parse_args()
-
-    key = load_api_key()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    reference = RAW_DIR / "caravan.png"
-    for spec in SPRITES:
-        name = spec["name"]
-        if args.only and name not in args.only:
-            continue
-        raw = RAW_DIR / f"{name}.png"
-        if raw.exists() and not args.force:
-            print(f"atlandı (var): {name}")
-        else:
-            ref = reference if name != "caravan" and reference.exists() else None
-            print(f"üretiliyor: {name}{' (referanslı)' if ref else ''} ...", flush=True)
+    specs = [s for s in SPRITES if not args.only or s["name"] in args.only]
+
+    if not args.process:
+        key = load_api_key()
+        lead_raw = RAW_DIR / "lead_camel.png"
+        style_ref = RAW_DIR / "portrait_v1" / "caravan.png"  # ilk (dikey) sürümün stil referansı
+
+        def run(spec: dict) -> None:
+            raw = RAW_DIR / f"{spec['name']}.png"
+            if raw.exists() and not args.force:
+                return
+            refs = [style_ref] if spec["name"] == "lead_camel" else [lead_raw]
+            refs = [r for r in refs if r.exists()]
+            print(f"üretiliyor: {spec['name']} ...", flush=True)
             try:
-                raw.write_bytes(generate(spec, key, ref))
-            except Exception as e:  # bir sprite başarısız olursa diğerleri sürsün
-                print(f"  HATA {name}: {e}")
-                continue
-        out = OUT_DIR / f"{name}.png"
-        if spec["sprite"]:
-            key_out_green(raw, out)
-        else:
-            Image.open(raw).convert("RGB").resize((1080, 1920), Image.LANCZOS).save(out)
-        print(f"  -> {out.relative_to(ROOT)}")
+                raw.write_bytes(generate(spec, key, refs))
+            except Exception as e:  # biri başarısız olursa diğerleri sürsün
+                print(f"  HATA {spec['name']}: {e}")
+
+        first = [s for s in specs if s["name"] == "lead_camel"]
+        for s in first:
+            run(s)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(run, [s for s in specs if s["name"] != "lead_camel"]))
+
+    for spec in specs:
+        raw = RAW_DIR / f"{spec['name']}.png"
+        if raw.exists():
+            process(spec, raw)
 
 
 if __name__ == "__main__":

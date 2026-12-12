@@ -1,19 +1,50 @@
-[gd_scene format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_star.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/collectible.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="2_tex"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_star.wav" id="3_snd"]
 
+[sub_resource type="Animation" id="Animation_spin"]
+resource_name = "spin"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2832]
+}
 
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_spin"]
+_data = {
+&"spin": SubResource("Animation_spin")
+}
 
 [node name="Star" instance=ExtResource("1_base")]
 kind = &"star"
 
+[node name="Glow" parent="Visual" index="0"]
+modulate = Color(1, 0.88, 0.4, 0.6)
 
-[node name="Sprite2D" parent="." index="0"]
-scale = Vector2(0.3, 0.3)
+[node name="Sprite" parent="Visual" index="1"]
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_tex")
 
-[node name="Sound" parent="." index="2"]
+[node name="Sound" parent="." index="3"]
 stream = ExtResource("3_snd")
 volume_db = -5.0
+
+[node name="Burst" parent="." index="4"]
+color = Color(1, 0.9, 0.4, 1)
+
+[node name="Spin" type="AnimationPlayer" parent="." index="6"]
+libraries = {
+&"": SubResource("AnimationLibrary_spin")
+}
+autoplay = &"spin"

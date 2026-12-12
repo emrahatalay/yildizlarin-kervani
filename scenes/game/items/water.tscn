@@ -1,19 +1,21 @@
-[gd_scene format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_water.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/collectible.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/water.png" id="2_tex"]
-
-
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/collect_water.wav" id="3_snd"]
 
 [node name="Water" instance=ExtResource("1_base")]
 kind = &"water"
 
+[node name="Glow" parent="Visual" index="0"]
+modulate = Color(0.5, 0.8, 1, 0.45)
 
-[node name="Sprite2D" parent="." index="0"]
-scale = Vector2(0.32, 0.32)
+[node name="Sprite" parent="Visual" index="1"]
 texture = ExtResource("2_tex")
 
-[node name="Sound" parent="." index="2"]
+[node name="Sound" parent="." index="3"]
 stream = ExtResource("3_snd")
 volume_db = -4.0
+
+[node name="Burst" parent="." index="4"]
+color = Color(0.6, 0.85, 1, 1)

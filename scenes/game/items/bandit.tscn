@@ -1,24 +1,98 @@
-[gd_scene format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit.wav" id="3_snd"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bandit_camp.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bandit_tent.png" id="2_tent"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/anim/campfire/campfire_frames.tres" id="3_fire"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit.wav" id="4_snd"]
+[ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="5_glow"]
+[ext_resource type="Material" path="res://assets/fx/additive.tres" id="6_add"]
+[ext_resource type="Texture2D" path="res://assets/fx/soft_dot.tres" id="7_dot"]
 
+[sub_resource type="RectangleShape2D" id="Shape_camp"]
+size = Vector2(380, 70)
 
-[sub_resource type="RectangleShape2D" id="Shape_s"]
-size = Vector2(200, 120)
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(0.35, 0.33, 0.4, 0, 0.35, 0.33, 0.4, 0.45, 0.35, 0.33, 0.4, 0)
+
+[sub_resource type="Curve" id="Curve_grow"]
+_data = [Vector2(0, 0.3), 0.0, 1.5, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/FireGlow:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.65, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.75, 1.75), Vector2(1.45, 1.45), Vector2(1.7, 1.7), Vector2(1.5, 1.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_camp"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
 
 [node name="BanditCamp" instance=ExtResource("1_base")]
 kind = &"bandit"
 
+[node name="Shadow" parent="." index="0"]
+scale = Vector2(3.6, 1.2)
 
-[node name="Sprite2D" parent="." index="0"]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_tex")
+[node name="FireGlow" type="Sprite2D" parent="Visual" index="0"]
+material = ExtResource("6_add")
+position = Vector2(-150, -50)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_glow")
+modulate = Color(1, 0.55, 0.2, 0.5)
 
-[node name="CollisionShape2D" parent="." index="1"]
-shape = SubResource("Shape_s")
+[node name="Tent" type="Sprite2D" parent="Visual" index="1"]
+position = Vector2(40, 0)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_tent")
+offset = Vector2(0, -118)
 
-[node name="Sound" parent="." index="2"]
-stream = ExtResource("3_snd")
+[node name="Smoke" type="CPUParticles2D" parent="Visual" index="2"]
+position = Vector2(-150, -90)
+amount = 12
+lifetime = 2.2
+local_coords = false
+texture = ExtResource("7_dot")
+direction = Vector2(-0.3, -1)
+spread = 12.0
+gravity = Vector2(-20, -10)
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+scale_amount_min = 0.8
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_grow")
+color_ramp = SubResource("Gradient_smoke")
+
+[node name="Fire" type="AnimatedSprite2D" parent="Visual" index="3"]
+position = Vector2(-150, 0)
+scale = Vector2(0.55, 0.55)
+sprite_frames = ExtResource("3_fire")
+autoplay = "default"
+offset = Vector2(0, -100)
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(-20, -15)
+shape = SubResource("Shape_camp")
+
+[node name="Sound" parent="." index="3"]
+stream = ExtResource("4_snd")
 volume_db = -2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4"]
+libraries = {
+&"": SubResource("AnimationLibrary_camp")
+}
+autoplay = &"flicker"

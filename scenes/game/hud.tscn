@@ -1,64 +1,288 @@
-[gd_scene format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/anim/lead_camel/lead_camel_0.png" id="2_camel"]
+
+[sub_resource type="AtlasTexture" id="Atlas_lantern"]
+atlas = ExtResource("2_camel")
+region = Rect2(193, 49, 30, 54)
+
+[sub_resource type="Animation" id="Animation_RESET"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HurtFlash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8, 0.15, 0.1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TopBar/VBox/Row/ScoreLabel:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArrivalLabel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hurt"]
+resource_name = "hurt"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HurtFlash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(0.8, 0.15, 0.1, 0.35), Color(0.8, 0.15, 0.1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_score_bump"]
+resource_name = "score_bump"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TopBar/VBox/Row/ScoreLabel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.18, 1.18), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_arrival"]
+resource_name = "arrival"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrivalLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArrivalLabel:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1.05, 1.05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hud"]
+_data = {
+&"RESET": SubResource("Animation_RESET"),
+&"arrival": SubResource("Animation_arrival"),
+&"hurt": SubResource("Animation_hurt"),
+&"score_bump": SubResource("Animation_score_bump")
+}
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
+bg_color = Color(0.106, 0.122, 0.231, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_bar_fill"]
+bg_color = Color(0.949, 0.788, 0.298, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_hud")
 
+[node name="HurtFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 0.15, 0.1, 0)
+
 [node name="TopBar" type="MarginContainer" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 260.0
+offset_bottom = 200.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 36
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 48
 
 [node name="VBox" type="VBoxContainer" parent="TopBar"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 6
 
 [node name="Row" type="HBoxContainer" parent="TopBar/VBox"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 28
 
 [node name="CityLabel" type="Label" parent="TopBar/VBox/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.106, 0.122, 0.231, 1)
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 52
 text = "Şam"
 
-[node name="ScoreLabel" type="Label" parent="TopBar/VBox/Row"]
+[node name="Hearts" type="HBoxContainer" parent="TopBar/VBox/Row"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Lamp1" type="TextureRect" parent="TopBar/VBox/Row/Hearts"]
+custom_minimum_size = Vector2(44, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Atlas_lantern")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lamp2" type="TextureRect" parent="TopBar/VBox/Row/Hearts"]
+custom_minimum_size = Vector2(44, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Atlas_lantern")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lamp3" type="TextureRect" parent="TopBar/VBox/Row/Hearts"]
+custom_minimum_size = Vector2(44, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Atlas_lantern")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="TopBar/VBox/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="TopBar/VBox/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+pivot_offset = Vector2(150, 36)
 theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
+theme_override_colors/font_outline_color = Color(0.106, 0.122, 0.231, 1)
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 52
 text = "Puan: 0"
+horizontal_alignment = 2
 
 [node name="PauseButton" type="Button" parent="TopBar/VBox/Row"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 text = "II"
 
-[node name="TimeBar" type="ProgressBar" parent="TopBar/VBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 22)
+[node name="JourneyBox" type="Control" parent="TopBar/VBox"]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 mouse_filter = 2
-max_value = 90.0
-value = 90.0
+
+[node name="Journey" type="ProgressBar" parent="TopBar/VBox/JourneyBox"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -16.0
+offset_right = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_bar_fill")
 show_percentage = false
 
-[node name="HeartsLabel" type="Label" parent="TopBar/VBox"]
+[node name="JourneyIcon" type="TextureRect" parent="TopBar/VBox/JourneyBox"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 44
-text = "Can: 3"
+layout_mode = 0
+offset_left = 0.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("2_camel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArrivalLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -160.0
+offset_right = 700.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(700, 70)
+modulate = Color(1, 1, 1, 0)
+theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
+theme_override_colors/font_outline_color = Color(0.106, 0.122, 0.231, 1)
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 96
+text = "Şam'a ulaştın!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_hud")
+}
 
 [node name="PauseOverlay" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -89,12 +313,12 @@ text = "Mola"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="PauseOverlay/Center/VBox"]
-custom_minimum_size = Vector2(600, 140)
+custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
 text = "Devam"
 
 [node name="MenuButton" type="Button" parent="PauseOverlay/Center/VBox"]
-custom_minimum_size = Vector2(600, 140)
+custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
 text = "Menü"
 
