@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/game/background.tscn" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/game/spawner.gd" id="3_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/game/caravan.tscn" id="4_caravan"]
+[ext_resource type="PackedScene" path="res://scenes/game/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/water.tscn" id="6_water"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/date.tscn" id="7_date"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/star.tscn" id="8_star"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/sandstorm.tscn" id="9_sandstorm"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/snake.tscn" id="10_snake"]
+[ext_resource type="PackedScene" path="res://scenes/game/items/bandit.tscn" id="11_bandit"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" parent="." instance=ExtResource("2_bg")]
+
+[node name="Spawner" type="Node2D" parent="."]
+script = ExtResource("3_spawner")
+item_scenes = Dictionary[StringName, PackedScene]({
+&"bandit": ExtResource("11_bandit"),
+&"date": ExtResource("7_date"),
+&"sandstorm": ExtResource("9_sandstorm"),
+&"snake": ExtResource("10_snake"),
+&"star": ExtResource("8_star"),
+&"water": ExtResource("6_water")
+})
+
+[node name="Caravan" parent="." instance=ExtResource("4_caravan")]
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[connection signal="collected" from="Caravan" to="." method="_on_caravan_collected"]
+[connection signal="hit" from="Caravan" to="." method="_on_caravan_hit"]
+[connection signal="destroyed" from="Caravan" to="." method="_on_caravan_destroyed"]
+[connection signal="pause_pressed" from="HUD" to="." method="_on_hud_pause_pressed"]
+[connection signal="resume_pressed" from="HUD" to="." method="_on_hud_resume_pressed"]
+[connection signal="menu_pressed" from="HUD" to="." method="_on_hud_menu_pressed"]

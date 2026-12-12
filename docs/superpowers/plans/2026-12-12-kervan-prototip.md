@@ -1,6 +1,6 @@
 # Yıldızların Kervanı: Prototip ve Bölüm Akışı Uygulama Planı
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Durum (2026-12-12):** Bu plan uygulandı. Sahneler editörde görünen `.tscn` dosyaları olarak kuruldu, sprite'lar Nano Banana 3 ile üretildi (`tools/generate_sprites.py`). Kullanıcı tercihi: istenmedikçe yeni test yazılmaz.
 
 **Goal:** Tasarımın 1–3. adımları: dikey ekran kurulumu, gri kutularla oynanabilir sonsuz akış prototipi (hareket, spawn, çarpışma, skor, can) ve Ana Menü → Oyun → Bölüm Sonu → Ayarlar akışı, yerel yıldız kaydıyla.
 

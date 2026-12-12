@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/water.png" id="2_tex"]
+
+
+
+[node name="Water" instance=ExtResource("1_base")]
+kind = &"water"
+
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("2_tex")

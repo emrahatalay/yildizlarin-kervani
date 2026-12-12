@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/scrolling_background.gd" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg_desert_night.png" id="2_tex"]
+
+[node name="Background" type="Node2D"]
+modulate = Color(0.58, 0.6, 0.8, 1)
+script = ExtResource("1_bg")
+
+[node name="Tiles" type="Node2D" parent="."]
+
+[node name="A" type="Sprite2D" parent="Tiles"]
+position = Vector2(540, 1296)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("2_tex")
+
+[node name="AFlipped" type="Sprite2D" parent="Tiles"]
+position = Vector2(540, -1296)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("2_tex")
+flip_v = true
+
+[node name="A2" type="Sprite2D" parent="Tiles"]
+position = Vector2(540, -3888)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("2_tex")

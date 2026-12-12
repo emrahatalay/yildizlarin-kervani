@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game/items/item.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/snake.png" id="2_tex"]
+
+
+[sub_resource type="CircleShape2D" id="Shape_s"]
+radius = 66.0
+
+[node name="Snake" instance=ExtResource("1_base")]
+kind = &"snake"
+
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("Shape_s")
