@@ -3,3 +3,4 @@
 /android/
 .env
 tools/.venv/
+build/

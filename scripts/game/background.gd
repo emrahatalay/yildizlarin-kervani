@@ -28,6 +28,19 @@ extends Node2D
 func _ready() -> void:
 	_apply_time()
 	set_progress(0.0)
+	_fit_sky()
+	get_viewport().size_changed.connect(_fit_sky)
+
+
+## Gökyüzü görseli 16:9. Telefonlar daha geniş (ör. 20:9) olabildiği için ekranı tamamen kaplayacak
+## kadar büyütülür; fazlası aşağıda kalır ve zemin katmanlarının arkasında gizlenir.
+func _fit_sky() -> void:
+	var view := get_viewport_rect().size
+	for sky: Sprite2D in [%SkyDay, %SkyNight]:
+		var tex := sky.texture.get_size()
+		sky.scale = Vector2.ONE * maxf(view.x / tex.x, view.y / tex.y)
+	%Twinkles.position.x = view.x / 2.0
+	%Twinkles.emission_rect_extents.x = view.x / 2.0
 
 
 ## 0 = bölüm başı, 1 = şehre varış.

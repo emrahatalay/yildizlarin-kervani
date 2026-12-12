@@ -183,6 +183,14 @@ SPRITES += [
                                  "crescent moon, no buildings")},
 ]
 
+SPRITES += [
+    {"name": "app_icon_fg", "kind": "sprite", "subdir": "../icon", "aspect": "1:1", "max_side": 900,
+     "prompt": "A mobile app icon emblem, bold and readable at small size: a camel seen from the side walking right, "
+               "carrying a rider in a cream robe and turban who holds a glowing golden lantern, with a golden "
+               "crescent moon and a small eight-pointed star above them. Compact centered composition, thick dark "
+               "indigo outlines, no text, " + GREEN_BG + "."},
+]
+
 
 def load_api_key() -> str:
     env = ROOT / ".env"
