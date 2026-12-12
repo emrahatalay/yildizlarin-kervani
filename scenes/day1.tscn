@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://s64tv2caxgjt"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_v4vfu"]
+[ext_resource type="Script" uid="uid://cb04vafqdmiqw" path="res://scripts/day1.gd" id="2_ntn58"]
+[ext_resource type="Script" uid="uid://x7dexft1mo2n" path="res://scripts/fps-label.gd" id="3_lewso"]
+
+[node name="Node2D" type="Node2D" unique_id=1673355183]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=610857607]
+position = Vector2(593, 264)
+texture = ExtResource("1_v4vfu")
+script = ExtResource("2_ntn58")
+
+[node name="Label" type="Label" parent="." unique_id=21751061]
+offset_left = 531.0
+offset_top = 357.0
+offset_right = 664.0
+offset_bottom = 380.0
+text = "Merhaba Dünya, "
+script = ExtResource("3_lewso")
