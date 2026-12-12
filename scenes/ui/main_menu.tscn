@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ds7hapalyb6bk" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://b31gnxoeycpog" path="res://assets/sprites/bg/bg_menu_wide.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/fx/glow.tres" id="3_glow"]
+[ext_resource type="Texture2D" uid="uid://d037hko3j0e3e" path="res://assets/fx/glow.tres" id="3_glow"]
 [ext_resource type="Material" path="res://assets/fx/additive.tres" id="4_add"]
-[ext_resource type="Texture2D" path="res://assets/fx/soft_dot.tres" id="5_dot"]
-[ext_resource type="Texture2D" path="res://assets/fx/streak.tres" id="6_streak"]
+[ext_resource type="Texture2D" uid="uid://r6q70hmo2k4i" path="res://assets/fx/soft_dot.tres" id="5_dot"]
+[ext_resource type="Texture2D" uid="uid://dcgnxlpuaar8f" path="res://assets/fx/streak.tres" id="6_streak"]
 [ext_resource type="Texture2D" uid="uid://r2raga6dso1v" path="res://assets/sprites/ui/ui_logo.png" id="7_logo"]
 [ext_resource type="Script" uid="uid://cr2ttslr7egkr" path="res://scripts/ui/juicy_button.gd" id="8_juicy"]
 [ext_resource type="Texture2D" uid="uid://duoremvglltwj" path="res://assets/sprites/ui/ui_icons/ui_icons_0.png" id="9_gear"]
@@ -504,7 +504,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="MoonGlow" type="TextureRect" parent="Backdrop" unique_id=1295688903]
-modulate = Color(0.8, 0.85, 1, 0.45)
+modulate = Color(0.8, 0.85, 1, 0.35000002)
 material = ExtResource("4_add")
 layout_mode = 0
 offset_left = 980.0
@@ -516,7 +516,7 @@ texture = ExtResource("3_glow")
 expand_mode = 1
 
 [node name="CityGlow" type="TextureRect" parent="Backdrop" unique_id=1972582181]
-modulate = Color(1, 0.75, 0.35, 0.4)
+modulate = Color(1, 0.75, 0.35, 0.3)
 material = ExtResource("4_add")
 layout_mode = 0
 offset_left = 900.0

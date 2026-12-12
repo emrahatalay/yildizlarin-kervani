@@ -13,6 +13,9 @@ var _last_back_ms := -BACK_DEBOUNCE_MS
 
 func _ready() -> void:
 	Audio.play_menu_music()
+	# Tarayıcıda oyundan çıkmanın anlamı yok: sekme kapatılır. Çıkış butonu yalnız uygulamada görünür.
+	if OS.has_feature("web"):
+		$TitleScreen/QuitButton.hide()
 	var progress: Progress = GameState.progress
 	var total := 0
 	var next_level := 0
@@ -47,7 +50,7 @@ func _notification(what: int) -> void:
 			_on_stay_pressed()
 		elif %Scroll.is_visible_in_tree():
 			_on_back_pressed()
-		else:
+		elif not OS.has_feature("web"):
 			_on_quit_pressed()
 
 
