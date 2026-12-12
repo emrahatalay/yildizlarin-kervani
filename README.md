@@ -8,7 +8,7 @@
 
 *“Look to the stars, find your way.”*
 
-[**▶ Play in your browser**](https://emrahatalay.github.io/yildizlarin-kervani/) · [Project page](https://eatalay.dev/en/projects/yildizlarin-kervani) · [Türkçe](README.tr.md)
+[**▶ Play in your browser**](https://emrahatalay.github.io/yildizlarin-kervani/) · [itch.io](https://emrahatalay.itch.io/yildizlarin-kervani) · [Project page](https://eatalay.dev/en/projects/yildizlarin-kervani) · [Türkçe](README.tr.md)
 
 ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478cbf?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/GDScript-only-355570)

@@ -8,7 +8,7 @@ Godot 4 ile yapılmış, açık kaynak, sakin ve sıcak, yan kaydırmalı bir mo
 
 *“Yıldızlara bak, yolunu bul.”*
 
-[**▶ Tarayıcıda oyna**](https://emrahatalay.github.io/yildizlarin-kervani/) · [Proje sayfası](https://eatalay.dev/projects/yildizlarin-kervani) · [English](README.md)
+[**▶ Tarayıcıda oyna**](https://emrahatalay.github.io/yildizlarin-kervani/) · [itch.io](https://emrahatalay.itch.io/yildizlarin-kervani) · [Proje sayfası](https://eatalay.dev/projects/yildizlarin-kervani) · [English](README.md)
 
 ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478cbf?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/GDScript-only-355570)
