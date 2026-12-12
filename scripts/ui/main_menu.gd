@@ -6,6 +6,10 @@ extends Control
 @onready var cards: Array[Node] = %Cards.get_children()
 @onready var screens: AnimationPlayer = %ScreenPlayer
 
+## Android bazı cihazlarda tek geri basışını iki kez iletir; kısa aralıktaki ikinci olay yok sayılır.
+const BACK_DEBOUNCE_MS := 300
+var _last_back_ms := -BACK_DEBOUNCE_MS
+
 
 func _ready() -> void:
 	Audio.play_menu_music()
@@ -35,10 +39,16 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if %Scroll.is_visible_in_tree():
+		var now := Time.get_ticks_msec()
+		if now - _last_back_ms < BACK_DEBOUNCE_MS:
+			return
+		_last_back_ms = now
+		if %QuitConfirm.visible:
+			_on_stay_pressed()
+		elif %Scroll.is_visible_in_tree():
 			_on_back_pressed()
 		else:
-			get_tree().quit()
+			_on_quit_pressed()
 
 
 ## Kartlar sırayla, yaylanarak belirir; sıradaki şehir görünür alana kaydırılır.
@@ -76,3 +86,26 @@ func _on_city_chosen(level: int) -> void:
 
 func _on_settings_pressed() -> void:
 	GameState.go_to(GameState.SCENE_SETTINGS)
+
+
+
+## Çıkış onayı: panel yaylanarak açılır; "Kal" ya da geri tuşu kapatır, "Çık" oyunu kapatır.
+func _on_quit_pressed() -> void:
+	var panel: Control = %Panel
+	%QuitConfirm.visible = true
+	%QuitConfirm.modulate.a = 0.0
+	panel.pivot_offset = panel.size / 2.0
+	panel.scale = Vector2(0.8, 0.8)
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(%QuitConfirm, "modulate:a", 1.0, 0.2)
+	t.tween_property(panel, "scale", Vector2.ONE, 0.35)
+
+
+func _on_stay_pressed() -> void:
+	var t := create_tween()
+	t.tween_property(%QuitConfirm, "modulate:a", 0.0, 0.15)
+	t.tween_callback(func() -> void: %QuitConfirm.visible = false)
+
+
+func _on_confirm_quit_pressed() -> void:
+	get_tree().quit()
